@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 03 — Teste de Software: integração, sistema e aceitação</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; }
+  .slide > p, .slide > h1, .slide > figure { margin:0; }
+  .slide > .card { position:absolute; }
+  .img-fallback { background: linear-gradient(135deg, #f7f7f3, #e4e4dc); }
+  @keyframes treme { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  @keyframes pulsa { 50%{ transform:scale(1.03) } }
+  .confete { position:fixed; width:12px; height:18px; top:-20px; z-index:9999; pointer-events:none; animation:cai 1.6s linear forwards; }
+  @keyframes cai { to { transform:translateY(110vh) rotate(720deg); } }
+  .badge-quiz { position:absolute; right:96px; top:120px; font:400 34px/1 var(--tit); color:var(--branco); background:var(--acento); padding:12px 22px; border-radius:12px; transform:rotate(3deg); }
+  .fonte { font:500 18px/1.3 var(--mono); color:var(--cinza); }
+
+  /* capa */
+  #capa .bg { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  #capa .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.92) 45%, rgba(240,240,236,0) 78%); }
+  #capa .olho { left:96px; top:200px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:250px; font-size:118px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:620px; width:660px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:750px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* quiz genérico */
+  .quizbox { left:96px; top:255px; width:1408px; }
+  .quizbox .pergunta { font:700 38px/1.2 var(--txt); margin-bottom:24px; }
+  .quizbox .ops { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .quizbox .ops button { text-align:left; font:600 25px/1.25 var(--txt); padding:18px 24px; min-height:88px; border-radius:16px; border:2px solid var(--linha); background:var(--branco); cursor:pointer; display:flex; gap:18px; align-items:center; transition:.25s var(--ease); }
+  .quizbox .ops button b { flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:var(--tinta); color:var(--branco); font:400 28px/1 var(--tit); }
+  .quizbox .ops button:hover:not(:disabled) { border-color:var(--tinta); transform:translateY(-3px); }
+  .quizbox .ops button.certa { border-color:#1f9d55; background:#e6f6ec; animation:pulsa .5s; }
+  .quizbox .ops button.certa b { background:#1f9d55; }
+  .quizbox .ops button.errada { border-color:var(--acento); background:#fdeaea; animation:treme .35s; }
+  .quizbox .ops button.errada b { background:var(--acento); }
+  .quizbox .ops button:disabled { cursor:default; }
+  .quizbox .explica { margin-top:18px; font:500 24px/1.35 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(10px); transition:.4s var(--ease); min-height:66px; }
+  .quizbox .explica.on { opacity:1; transform:none; }
+  .quizbox .nav { margin-top:10px; display:flex; justify-content:space-between; align-items:center; font:600 22px/1 var(--mono); color:var(--cinza); }
+  .quizbox .nav button { font:700 22px/1 var(--txt); padding:14px 24px; border-radius:12px; border:2px solid var(--tinta); background:var(--tinta); color:var(--branco); cursor:pointer; visibility:hidden; }
+  .quizbox .nav button.on { visibility:visible; }
+
+  /* sonda */
+  #sonda .foto { left:900px; top:260px; width:604px; height:530px; }
+  #sonda .data { left:96px; top:262px; font:700 22px/1 var(--mono); letter-spacing:.2em; color:var(--acento); }
+  #sonda .tt { left:96px; top:300px; width:760px; font:600 34px/1.2 var(--txt); }
+  #sonda .tt em { font-style:normal; color:var(--acento); }
+  #sonda .duas { left:96px; top:420px; width:760px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  #sonda .duas .card { padding:22px 24px; gap:8px; }
+  #sonda .duas .card h3 { font-size:30px; }
+  #sonda .duas .card .u { font:400 46px/1 var(--tit); color:var(--acento2); }
+  #sonda .duas .card.b .u { color:var(--acento); }
+  #sonda .moral { left:96px; top:690px; width:760px; font:600 26px/1.35 var(--txt); }
+
+  /* impacto */
+  .impacto .mega { left:96px; top:240px; font-size:116px; line-height:1; width:1400px; }
+  .impacto .sub { left:100px; top:640px; width:1200px; font:500 32px/1.35 var(--txt); color:var(--tinta2); }
+
+  /* niveis */
+  #niveis .grade4 { left:96px; top:270px; width:1408px; gap:20px; }
+  #niveis .card { padding:26px; }
+  #niveis .card > b { font:400 64px/1 var(--tit); color:var(--acento); }
+  #niveis .card h3 { font-size:34px; }
+  #niveis .card.feito { opacity:.55; }
+  #niveis .card.feito > b { color:var(--cinza); }
+  #niveis .card .tag { font:700 16px/1 var(--mono); letter-spacing:.15em; color:var(--acento2); }
+  #niveis .seta { left:96px; top:700px; width:1380px; font:600 26px/1.35 var(--txt); color:var(--tinta2); }
+
+  /* integracao def */
+  #integracao .foto { left:900px; top:260px; width:604px; height:530px; }
+  #integracao .def { left:96px; top:270px; width:760px; font:600 38px/1.25 var(--txt); }
+  #integracao .def em { font-style:normal; color:var(--acento); }
+  #integracao .tipos { left:96px; top:440px; width:760px; display:flex; flex-direction:column; gap:16px; }
+  #integracao .tipos .card { padding:22px 26px; gap:8px; }
+  #integracao .tipos .card h3 { font-size:30px; }
+
+  /* estrategias */
+  #estrategias > svg { left:96px; top:260px; width:800px; height:470px; }
+  #estrategias svg .no rect { fill:var(--branco); stroke:var(--tinta); stroke-width:3; transition:.35s; }
+  #estrategias svg .no text { font:400 34px var(--tit); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; }
+  #estrategias svg .no.on rect { fill:var(--acento2); stroke:var(--acento2); }
+  #estrategias svg .no.on text { fill:#fff; }
+  #estrategias svg .no.dub rect { stroke-dasharray:8 6; stroke:var(--acento); fill:#fdeaea; }
+  #estrategias svg line { stroke:var(--linha); stroke-width:4; transition:.35s; }
+  #estrategias svg line.on { stroke:var(--acento2); }
+  #estrategias .botoes { left:940px; top:262px; width:564px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #estrategias .botoes button { font:400 30px/1 var(--tit); padding:20px; border-radius:14px; border:3px solid var(--tinta); background:var(--branco); cursor:pointer; transition:.2s var(--ease); }
+  #estrategias .botoes button:hover, #estrategias .botoes button.at { background:var(--tinta); color:#fff; }
+  #estrategias .exp { left:940px; top:440px; width:564px; font:500 24px/1.4 var(--txt); color:var(--tinta2); min-height:200px; }
+  #estrategias .exp b { color:var(--tinta); }
+  #estrategias .legenda { left:96px; top:750px; font:600 20px/1 var(--mono); color:var(--cinza); }
+
+  /* stub driver */
+  #stubdriver .grade2 { left:96px; top:270px; width:1408px; }
+  #stubdriver .card h3 { font-size:42px; }
+  #stubdriver .card .q { font:700 26px/1.3 var(--txt); color:var(--acento); }
+  #stubdriver .card .code { position:static; font-size:19px; padding:16px 20px; box-shadow:none; border-left-width:4px; }
+
+  /* codigo integracao */
+  #codint .code { left:96px; top:260px; width:900px; font-size:19px; line-height:1.5; }
+  #codint .lado { left:1040px; top:260px; width:396px; }
+  #codint .lado2 { left:1040px; top:530px; width:396px; }
+  #codint .lado, #codint .lado2 { padding:24px 28px; gap:10px; }
+  #codint .lado h3, #codint .lado2 h3 { font-size:34px; }
+
+  /* sistema */
+  #sistema .foto { left:900px; top:260px; width:604px; height:530px; }
+  #sistema .def { left:96px; top:270px; width:760px; font:600 38px/1.25 var(--txt); }
+  #sistema .def em { font-style:normal; color:var(--acento); }
+  #sistema .lista { left:96px; top:420px; width:760px; }
+  #sistema .lista li { font-size:25px; padding:13px 0 13px 34px; }
+
+  /* e2e */
+  #e2e .code { left:96px; top:260px; width:900px; font-size:20px; line-height:1.5; }
+  #e2e .ferr { left:1040px; top:260px; width:396px; display:flex; flex-direction:column; gap:14px; }
+  #e2e .ferr .card { padding:18px 24px; gap:6px; }
+  #e2e .ferr .card h3 { font-size:30px; }
+
+  /* sorvete */
+  #sorvete > svg { left:96px; top:255px; width:1000px; height:520px; }
+  #sorvete .lado { left:1100px; top:270px; width:336px; }
+  #sorvete > svg text { font:400 30px var(--tit); text-anchor:middle; dominant-baseline:middle; fill:#fff; }
+
+  /* aceitacao */
+  #aceitacao .foto { left:96px; top:260px; width:560px; height:530px; }
+  #aceitacao .tipos { left:710px; top:260px; width:794px; display:flex; flex-direction:column; gap:12px; }
+  #aceitacao .tipo { display:grid; grid-template-columns:230px 1fr; gap:18px; align-items:center; padding:14px 22px; border-radius:14px; background:var(--branco); border:2px solid var(--linha); }
+  #aceitacao .tipo h3 { margin:0; font:400 30px/1 var(--tit); text-transform:uppercase; color:var(--acento2); }
+  #aceitacao .tipo p { margin:0; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
+
+  /* alfa beta */
+  #alfabeta .grade2 { left:96px; top:270px; width:1408px; }
+  #alfabeta .card > b { font:400 120px/1 var(--tit); color:var(--acento); }
+  #alfabeta .card h3 { font-size:42px; }
+  #alfabeta .rodape { left:96px; top:700px; width:1380px; font:500 26px/1.4 var(--txt); }
+
+  /* gherkin */
+  #gherkin .montado { left:96px; top:255px; width:860px; min-height:430px; background:#0E1113; color:#E8EAE3; font:500 23px/1.55 var(--mono); padding:26px 30px; border-left:6px solid var(--acento); box-shadow:var(--sombra); white-space:pre-wrap; }
+  #gherkin .montado .kw { color:#FF7A90; } #gherkin .montado .ok { color:#7CE38B; }
+  #gherkin .pecas { left:1000px; top:255px; width:504px; display:flex; flex-direction:column; gap:12px; }
+  #gherkin .pecas button { text-align:left; font:600 21px/1.3 var(--txt); padding:14px 18px; border-radius:12px; border:2px solid var(--tinta); background:var(--branco); cursor:pointer; transition:.2s var(--ease); }
+  #gherkin .pecas button:hover { transform:translateX(-4px); }
+  #gherkin .pecas button.usado { opacity:.25; pointer-events:none; }
+  #gherkin .pecas button.erro { animation:treme .35s; border-color:var(--acento); }
+  #gherkin .info { left:96px; top:720px; width:1408px; font:500 24px/1.35 var(--txt); color:var(--tinta2); }
+
+  /* classificar nivel */
+  #classifica .zona { left:96px; top:262px; width:1408px; }
+  #classifica .req { font:700 38px/1.25 var(--txt); min-height:120px; padding:30px 36px; border-radius:20px; background:var(--branco); border:2px solid var(--linha); transition:.3s var(--ease); }
+  #classifica .req.ok { border-color:#1f9d55; background:#e6f6ec; }
+  #classifica .req.nok { border-color:var(--acento); background:#fdeaea; animation:treme .35s; }
+  #classifica .botoes { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px; }
+  #classifica .botoes button { font:400 34px/1 var(--tit); padding:26px 10px; border-radius:16px; border:3px solid var(--tinta); cursor:pointer; background:var(--branco); transition:.2s var(--ease); }
+  #classifica .botoes button:hover { background:var(--acento2); border-color:var(--acento2); color:#fff; }
+  #classifica .info { margin-top:24px; display:flex; justify-content:space-between; gap:20px; font:600 25px/1.4 var(--txt); color:var(--tinta2); }
+  #classifica .info .pts { flex:none; font:400 40px/1 var(--tit); color:var(--acento); }
+
+  /* tabela */
+  #tabela table { left:96px; top:260px; width:1408px; border-collapse:separate; border-spacing:0; background:var(--branco); box-shadow:var(--sombra); font:500 24px/1.3 var(--txt); }
+  #tabela th, #tabela td { padding:16px 18px; border-bottom:1px solid var(--linha); text-align:left; vertical-align:top; }
+  #tabela th { font:400 28px/1 var(--tit); text-transform:uppercase; background:var(--tinta); color:#fff; }
+  #tabela td:first-child { font:400 26px/1.1 var(--tit); text-transform:uppercase; color:var(--acento2); width:200px; }
+  #tabela tr[data-s] { transition:.4s var(--ease); }
+
+  /* pratica */
+  #pratica .lista { left:96px; top:270px; width:760px; }
+  #pratica .lista li { font-size:25px; padding:13px 0 13px 34px; }
+  #pratica .code { left:900px; top:270px; width:604px; font-size:20px; line-height:1.5; }
+
+  #fim h1 { left:96px; top:240px; width:1300px; font-size:130px; }
+  #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
+</style>
+</head>
+<body data-titulo="Teste de Software · Aula 03" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bg zoom img-fallback" src="img/capa.png" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 03</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>INTEGRAÇÃO,</span><span class="en" style="--d:300">SISTEMA E</span><span class="en destaque" style="--d:420">ACEITAÇÃO</span></h1>
+    <p class="sub en" style="--d:600">Quando as peças funcionam sozinhas… mas precisam funcionar juntas.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; pytest tests/integracao -v</div>
+  </section>
+
+  <!-- 2 REVISAO -->
+  <section class="slide" id="revisao" data-nome="Revisão relâmpago">
+    <header class="cab"><span class="cod">// aula 02 em 60 segundos</span><h2 class="tit enx">Revisão relâmpago</h2></header>
+    <span class="badge-quiz pop">QUIZ</span>
+    <div class="quizbox en" style="--d:200" data-quiz='[
+      {"p":"Qual é a ordem das etapas no padrão AAA?","o":["Assert → Act → Arrange","Arrange → Act → Assert","Act → Arrange → Assert","Arrange → Assert → Act"],"c":1,"e":"Prepara, executa, confere."},
+      {"p":"Substituir a API de frete por algo que sempre responde “R$ 10” é usar um…","o":["Stub","Driver","Teste E2E","Teste de aceitação"],"c":0,"e":"Stub devolve uma resposta pronta e controlada."},
+      {"p":"No TDD, o que vem primeiro?","o":["O código","O deploy","Um teste que falha","A refatoração"],"c":2,"e":"Red: escreva primeiro o teste que falha."}
+    ]'></div>
+  </section>
+
+  <!-- 3 SONDA -->
+  <section class="slide" id="sonda" data-nome="Mars Climate Orbiter">
+    <header class="cab"><span class="cod">// caso real</span><h2 class="tit enx">A sonda que se perdeu</h2></header>
+    <div class="data en" style="--d:150">MARS CLIMATE ORBITER · 23/09/1999</div>
+    <p class="tt en" style="--d:250">Cada equipe testou o seu software. <em>Juntos</em>, eles falavam línguas diferentes.</p>
+    <div class="duas">
+      <div class="card canto" data-s="1"><span class="u">lbf·s</span><h3>Equipe A</h3><p>Software em solo enviava o impulso em <b>libra-força·segundo</b>.</p></div>
+      <div class="card canto b" data-s="2"><span class="u">N·s</span><h3>Equipe B</h3><p>Software de navegação esperava <b>newton·segundo</b>.</p></div>
+    </div>
+    <p class="moral" data-s="3">💥 A sonda entrou baixo demais na atmosfera de Marte e foi perdida. Um teste de <b>integração</b> teria pego.</p>
+    <figure class="foto zoom" style="--d:200"><img src="img/sonda.png" alt="" class="img-fallback"><span class="tag">erro de interface</span></figure>
+  </section>
+
+  <!-- 4 IMPACTO -->
+  <section class="slide impacto" id="impacto1" data-nome="Peças boas">
+    <h1 class="mega"><span class="en">Peças boas</span><br><span class="en destaque" style="--d:200">≠ sistema bom.</span></h1>
+    <p class="sub en" style="--d:500">Unitários garantem cada peça. Hoje vamos testar o que acontece quando elas se encontram — e quando o usuário chega. 🧩</p>
+  </section>
+
+  <!-- 5 NIVEIS -->
+  <section class="slide" id="niveis" data-nome="Mapa dos níveis">
+    <header class="cab"><span class="cod">// 1.3 · níveis</span><h2 class="tit enx">Onde estamos</h2></header>
+    <div class="grade4">
+      <div class="card canto feito pop" style="--d:100"><b>01</b><span class="tag">AULA 02 ✓</span><h3>Unitário</h3><p>Uma peça isolada.</p></div>
+      <div class="card canto" data-s="1"><b>02</b><span class="tag">HOJE</span><h3>Integração</h3><p>As peças conversam certo?</p></div>
+      <div class="card canto" data-s="2"><b>03</b><span class="tag">HOJE</span><h3>Sistema</h3><p>O sistema inteiro cumpre os requisitos?</p></div>
+      <div class="card canto" data-s="3"><b>04</b><span class="tag">HOJE</span><h3>Aceitação</h3><p>Resolve o problema de quem vai usar?</p></div>
+    </div>
+    <p class="seta" data-s="4">⬆️ Cada nível tem um <b>objetivo</b>, um <b>ambiente</b> e um <b>responsável</b> diferente.</p>
+  </section>
+
+  <!-- 6 INTEGRACAO -->
+  <section class="slide" id="integracao" data-nome="Teste de integração">
+    <header class="cab"><span class="cod">// 1.3.2 · integração</span><h2 class="tit enx">Teste de integração</h2></header>
+    <p class="def en" style="--d:200">Foca nas <em>interfaces</em> e na <em>comunicação</em> entre partes que já foram testadas.</p>
+    <div class="tipos">
+      <div class="card canto" data-s="1"><h3>Integração de componentes</h3><p>Módulos do mesmo sistema: rota + serviço + banco.</p></div>
+      <div class="card canto" data-s="2"><h3>Integração de sistemas</h3><p>Seu sistema com outros: API de pagamento, Correios, login do Google.</p></div>
+    </div>
+    <figure class="foto zoom" style="--d:250"><img src="img/integracao.png" alt="" class="img-fallback"><span class="tag">o problema mora na conexão</span></figure>
+  </section>
+
+  <!-- 7 ESTRATEGIAS -->
+  <section class="slide" id="estrategias" data-nome="Estratégias de integração">
+    <header class="cab"><span class="cod">// interativo</span><h2 class="tit enx">Em que ordem integrar?</h2></header>
+    <svg viewBox="0 0 800 470" id="arvore">
+      <line x1="400" y1="70" x2="200" y2="230" data-l="AB"/><line x1="400" y1="70" x2="600" y2="230" data-l="AC"/>
+      <line x1="200" y1="230" x2="100" y2="400" data-l="BD"/><line x1="200" y1="230" x2="300" y2="400" data-l="BE"/>
+      <line x1="600" y1="230" x2="500" y2="400" data-l="CF"/><line x1="600" y1="230" x2="700" y2="400" data-l="CG"/>
+      <g class="no" data-n="A"><rect x="320" y="30" width="160" height="80" rx="14"/><text x="400" y="72">TELA</text></g>
+      <g class="no" data-n="B"><rect x="120" y="190" width="160" height="80" rx="14"/><text x="200" y="232">PEDIDO</text></g>
+      <g class="no" data-n="C"><rect x="520" y="190" width="160" height="80" rx="14"/><text x="600" y="232">CLIENTE</text></g>
+      <g class="no" data-n="D"><rect x="30" y="360" width="140" height="80" rx="14"/><text x="100" y="402">ESTOQUE</text></g>
+      <g class="no" data-n="E"><rect x="230" y="360" width="140" height="80" rx="14"/><text x="300" y="402">FRETE</text></g>
+      <g class="no" data-n="F"><rect x="430" y="360" width="140" height="80" rx="14"/><text x="500" y="402">BANCO</text></g>
+      <g class="no" data-n="G"><rect x="630" y="360" width="140" height="80" rx="14"/><text x="700" y="402">E-MAIL</text></g>
+    </svg>
+    <div class="botoes en" style="--d:200">
+      <button data-est="big">Big bang</button><button data-est="top">Top-down</button>
+      <button data-est="bottom">Bottom-up</button><button data-est="sand">Sanduíche</button>
+    </div>
+    <p class="exp" id="expEst">Clique numa estratégia para ver a ordem em que os módulos são integrados.</p>
+    <div class="legenda en" style="--d:400">■ teal = integrado e testado · ┅ vermelho tracejado = substituído por dublê</div>
+  </section>
+
+  <!-- 8 STUB DRIVER -->
+  <section class="slide" id="stubdriver" data-nome="Stub × Driver">
+    <header class="cab"><span class="cod">// dublês da integração</span><h2 class="tit enx">Stub × driver</h2></header>
+    <div class="grade2">
+      <div class="card canto enx" style="--d:200"><h3>Stub</h3><p class="q">Finge ser quem é CHAMADO (embaixo)</p><p>Usado no <b>top-down</b>: a tela já existe, o módulo de frete ainda não.</p>
+<pre class="code"><span class="k">def</span> <span class="f">frete_stub</span>(cep):
+    <span class="k">return</span> <span class="n">10.0</span>  <span class="c"># resposta fixa</span></pre></div>
+      <div class="card canto enr" style="--d:350"><h3>Driver</h3><p class="q">Finge ser quem CHAMA (em cima)</p><p>Usado no <b>bottom-up</b>: o módulo de frete existe, a tela ainda não.</p>
+<pre class="code"><span class="c"># driver: chama o módulo real</span>
+<span class="k">for</span> cep <span class="k">in</span> [<span class="s">"01001000"</span>, <span class="s">"69900000"</span>]:
+    <span class="f">print</span>(cep, calcular_frete(cep))</pre></div>
+    </div>
+  </section>
+
+  <!-- 9 CODIGO INTEGRACAO -->
+  <section class="slide" id="codint" data-nome="Integração no código">
+    <header class="cab"><span class="cod">// pytest + Flask + SQLite</span><h2 class="tit enx">Integração no código</h2></header>
+<pre class="code en" style="--d:200"><span class="k">import</span> pytest
+<span class="k">from</span> app <span class="k">import</span> criar_app
+
+@pytest.fixture
+<span class="k">def</span> <span class="f">cliente</span>():
+    app = criar_app(banco=<span class="s">"sqlite:///:memory:"</span>)
+    <span class="k">return</span> app.test_client()
+
+<span class="k">def</span> <span class="f">test_cadastrar_e_listar_aluno</span>(cliente):
+    r = cliente.post(<span class="s">"/alunos"</span>, json={<span class="s">"nome"</span>: <span class="s">"Ana"</span>, <span class="s">"media"</span>: <span class="n">7</span>})
+    <span class="k">assert</span> r.status_code == <span class="n">201</span>
+
+    r = cliente.get(<span class="s">"/alunos"</span>)
+    <span class="k">assert</span> r.json[<span class="n">0</span>][<span class="s">"nome"</span>] == <span class="s">"Ana"</span>
+    <span class="k">assert</span> r.json[<span class="n">0</span>][<span class="s">"situacao"</span>] == <span class="s">"Aprovado"</span></pre>
+    <div class="lado card canto" data-s="1"><div class="icw" data-ic="banco"></div><h3>O que muda?</h3><p>Rota + regra + banco <b>de verdade</b>, juntos. Só o banco é temporário.</p></div>
+    <div class="lado2 card canto" data-s="2"><div class="icw" data-ic="alvo"></div><h3>O que pega?</h3><p>Campo com nome errado, JSON mal formado, SQL quebrado.</p></div>
+  </section>
+
+  <!-- 10 QUIZ 1 -->
+  <section class="slide" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 1</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <span class="badge-quiz pop">QUIZ</span>
+    <div class="quizbox en" style="--d:200" data-quiz='[
+      {"p":"O foco principal do teste de integração é…","o":["A interface com o usuário","As interfaces e a comunicação entre partes","O desempenho de uma função","A aprovação do cliente"],"c":1,"e":"Integração testa como as partes conversam."},
+      {"p":"Integrar todos os módulos de uma vez e testar tudo junto é a estratégia…","o":["Top-down","Bottom-up","Big bang","Sanduíche"],"c":2,"e":"Big bang: simples, mas quando falha é difícil achar a causa."},
+      {"p":"No top-down, o módulo de baixo que ainda não existe é substituído por um…","o":["Driver","Stub","Mock de UI","Beta tester"],"c":1,"e":"Stub finge ser o módulo chamado."},
+      {"p":"O caso Mars Climate Orbiter foi principalmente uma falha de…","o":["Interface entre softwares (unidades diferentes)","Hardware do foguete","Teste de usabilidade","Segurança da informação"],"c":0,"e":"Um sistema enviava em libra-força·s e o outro esperava newton·s."}
+    ]'></div>
+  </section>
+
+  <!-- 11 SISTEMA -->
+  <section class="slide" id="sistema" data-nome="Teste de sistema">
+    <header class="cab"><span class="cod">// 1.3.3 · sistema</span><h2 class="tit enx">Teste de sistema</h2></header>
+    <p class="def en" style="--d:200">O sistema <em>completo</em>, testado contra os <em>requisitos</em>.</p>
+    <ul class="lista">
+      <li data-s="1">Comportamento <b>funcional e não funcional</b></li>
+      <li data-s="2">Ambiente o mais <b>parecido possível com a produção</b></li>
+      <li data-s="3">Muitas vezes feito por uma <b>equipe de teste independente</b></li>
+      <li data-s="4">Fluxos de ponta a ponta (<b>E2E</b>): do clique ao banco</li>
+      <li data-s="5">Base: requisitos, casos de uso, histórias</li>
+    </ul>
+    <figure class="foto zoom" style="--d:250"><img src="img/sistema.png" alt="" class="img-fallback"><span class="tag">tudo ligado</span></figure>
+  </section>
+
+  <!-- 12 E2E -->
+  <section class="slide" id="e2e" data-nome="E2E com Playwright">
+    <header class="cab"><span class="cod">// robô no navegador</span><h2 class="tit enx">E2E com Playwright</h2></header>
+<pre class="code en" style="--d:200"><span class="k">from</span> playwright.sync_api <span class="k">import</span> Page, expect
+
+<span class="k">def</span> <span class="f">test_aluno_ve_aprovacao</span>(page: Page):
+    page.goto(<span class="s">"http://localhost:5000"</span>)
+    page.get_by_label(<span class="s">"Nome"</span>).fill(<span class="s">"Ana"</span>)
+    page.get_by_label(<span class="s">"Média"</span>).fill(<span class="s">"7"</span>)
+    page.get_by_role(<span class="s">"button"</span>, name=<span class="s">"Salvar"</span>).click()
+
+    expect(page.get_by_text(<span class="s">"Ana — Aprovado"</span>)).to_be_visible()</pre>
+    <div class="ferr">
+      <div class="card canto" data-s="1"><h3>Playwright</h3><p>Python, JS, Java, .NET. Espera os elementos sozinho.</p></div>
+      <div class="card canto" data-s="2"><h3>Selenium</h3><p>O veterano: muitas linguagens e navegadores.</p></div>
+      <div class="card canto" data-s="3"><h3>Cypress</h3><p>Focado em JavaScript, roda dentro do navegador.</p></div>
+    </div>
+  </section>
+
+  <!-- 13 SORVETE -->
+  <section class="slide" id="sorvete" data-nome="Pirâmide × sorvete">
+    <header class="cab"><span class="cod">// anti-padrão</span><h2 class="tit enx">Pirâmide × casquinha de sorvete</h2></header>
+    <svg viewBox="0 0 1000 520">
+      <g class="en" style="--d:200">
+        <polygon points="250,20 400,470 100,470" fill="none"/>
+        <polygon points="250,40 300,190 200,190" fill="#111"/><text x="250" y="150">E2E</text>
+        <polygon points="200,200 300,200 345,330 155,330" fill="#D7141D"/><text x="250" y="268">INTEG.</text>
+        <polygon points="150,340 350,340 395,470 105,470" fill="#0A8A94"/><text x="250" y="408">UNITÁRIOS</text>
+        <text x="250" y="505" style="fill:#1f9d55">✓ SAUDÁVEL</text>
+      </g>
+      <g data-s="1">
+        <polygon points="575,20 925,20 880,150 620,150" fill="#111"/><text x="750" y="88">MANUAL + E2E</text>
+        <polygon points="625,160 875,160 835,280 665,280" fill="#D7141D"/><text x="750" y="222">INTEG.</text>
+        <polygon points="670,290 830,290 790,400 710,400" fill="#0A8A94"/><text x="750" y="346">UNIT.</text>
+        <polygon points="715,410 785,410 750,470" fill="#C26A00"/>
+        <text x="750" y="505" style="fill:#D7141D">✗ LENTO E FRÁGIL</text>
+      </g>
+    </svg>
+    <div class="lado card canto" data-s="2"><div class="icw" data-ic="relogio"></div><h3>Por quê?</h3><p>Testes E2E são lentos e quebram por qualquer detalhe da tela. Use poucos, para os fluxos <b>críticos</b>.</p></div>
+  </section>
+
+  <!-- 14 IMPACTO 2 -->
+  <section class="slide impacto" id="impacto2" data-nome="Quem decide?">
+    <h1 class="mega"><span class="en">Passou em tudo.</span><br><span class="en destaque" style="--d:200">Quem diz que está pronto?</span></h1>
+    <p class="sub en" style="--d:500">Não é o dev. Não é o testador. É quem vai usar — ou quem está pagando. 🤝</p>
+  </section>
+
+  <!-- 15 ACEITACAO -->
+  <section class="slide" id="aceitacao" data-nome="Teste de aceitação">
+    <header class="cab"><span class="cod">// 1.3.4 · aceitação</span><h2 class="tit enx">Teste de aceitação</h2></header>
+    <figure class="foto zoom" style="--d:200"><img src="img/aceitacao.png" alt="" class="img-fallback"><span class="tag">o “aceite” é do cliente</span></figure>
+    <div class="tipos">
+      <div class="tipo" data-s="1"><h3>Usuário (UAT)</h3><p>Usuários reais confirmam que o sistema atende ao uso do dia a dia.</p></div>
+      <div class="tipo" data-s="2"><h3>Operacional</h3><p>Equipe de operação: backup, recuperação, instalação, monitoramento.</p></div>
+      <div class="tipo" data-s="3"><h3>Contratual</h3><p>Confere os critérios combinados em contrato.</p></div>
+      <div class="tipo" data-s="4"><h3>Regulatório</h3><p>Leis e normas: LGPD, acessibilidade, normas do setor.</p></div>
+      <div class="tipo" data-s="5"><h3>Alfa e beta</h3><p>Usuários testam antes do lançamento oficial.</p></div>
+    </div>
+  </section>
+
+  <!-- 16 ALFA BETA -->
+  <section class="slide" id="alfabeta" data-nome="Alfa × beta">
+    <header class="cab"><span class="cod">// antes do lançamento</span><h2 class="tit enx">Alfa × beta</h2></header>
+    <div class="grade2">
+      <div class="card canto enx" style="--d:200"><b>α</b><h3>Teste alfa</h3><p>Usuários ou testadores <b>dentro da empresa</b> (ou no ambiente dela), com a equipe por perto.</p></div>
+      <div class="card canto enr" style="--d:350"><b>β</b><h3>Teste beta</h3><p>Usuários reais <b>no próprio ambiente deles</b>, antes do lançamento oficial. Ex.: versões beta de apps.</p></div>
+    </div>
+    <p class="rodape" data-s="1">📱 Já usou um app “beta” na loja? Você estava fazendo teste de aceitação!</p>
+  </section>
+
+  <!-- 17 GHERKIN -->
+  <section class="slide" id="gherkin" data-nome="Monte o cenário">
+    <header class="cab"><span class="cod">// BDD · Gherkin</span><h2 class="tit enx">Monte o critério de aceitação</h2></header>
+    <span class="badge-quiz pop">JOGO</span>
+    <div class="montado en" style="--d:200" id="gkTela"><span class="kw">Funcionalidade:</span> Situação do aluno
+  <span class="kw">Cenário:</span> Aluno aprovado com média exata
+</div>
+    <div class="pecas en" style="--d:300" id="gkPecas"></div>
+    <p class="info" id="gkInfo">Clique nas linhas na ordem certa: <b>Dado</b> (contexto) → <b>Quando</b> (ação) → <b>Então</b> (resultado).</p>
+  </section>
+
+  <!-- 18 CLASSIFICA -->
+  <section class="slide" id="classifica" data-nome="Jogo: qual nível?">
+    <header class="cab"><span class="cod">// jogo rápido</span><h2 class="tit enx">Qual é o nível?</h2></header>
+    <span class="badge-quiz pop">JOGO</span>
+    <div class="zona en" style="--d:200">
+      <div class="req" id="reqTxt">Clique em um botão para começar!</div>
+      <div class="botoes"><button data-r="U">UNITÁRIO</button><button data-r="I">INTEGRAÇÃO</button><button data-r="S">SISTEMA</button><button data-r="A">ACEITAÇÃO</button></div>
+      <div class="info"><span id="reqExp">8 situações. Turma inteira responde!</span><span class="pts" id="reqPts">0/8</span></div>
+    </div>
+  </section>
+
+  <!-- 19 TABELA -->
+  <section class="slide" id="tabela" data-nome="Resumo dos níveis">
+    <header class="cab"><span class="cod">// resumo</span><h2 class="tit enx">Os 4 níveis lado a lado</h2></header>
+    <table>
+      <thead><tr><th>Nível</th><th>Objetivo</th><th>Quem faz</th><th>Ambiente</th></tr></thead>
+      <tbody>
+        <tr data-s="1"><td>Unitário</td><td>Cada peça isolada funciona</td><td>Dev</td><td>Máquina do dev, com dublês</td></tr>
+        <tr data-s="2"><td>Integração</td><td>As peças conversam certo</td><td>Dev / testador</td><td>Banco de teste, APIs simuladas ou de homologação</td></tr>
+        <tr data-s="3"><td>Sistema</td><td>O sistema cumpre os requisitos</td><td>Equipe de teste</td><td>Parecido com produção (homologação)</td></tr>
+        <tr data-s="4"><td>Aceitação</td><td>Atende quem vai usar</td><td>Cliente / usuários</td><td>Homologação ou ambiente do usuário</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 20 QUIZ FINAL -->
+  <section class="slide" id="quizfinal" data-nome="Quiz final">
+    <header class="cab"><span class="cod">// quiz final</span><h2 class="tit enx">Desafio final</h2></header>
+    <span class="badge-quiz pop">FINAL</span>
+    <div class="quizbox en" style="--d:200" data-quiz='[
+      {"p":"Um robô abre o navegador, faz login e finaliza uma compra. Que tipo de teste é esse?","o":["Unitário","Sistema (E2E)","De contrato","Teste alfa"],"c":1,"e":"Fluxo completo ponta a ponta no sistema inteiro."},
+      {"p":"No bottom-up, quem substitui o módulo de cima que ainda não existe?","o":["Stub","Driver","Beta tester","Gherkin"],"c":1,"e":"Driver finge ser quem chama o módulo testado."},
+      {"p":"Usuários reais testam o app em casa antes do lançamento. É o teste…","o":["Alfa","Beta","Unitário","De regressão"],"c":1,"e":"Beta: no ambiente do próprio usuário."},
+      {"p":"Em Gherkin, “Então” descreve…","o":["O contexto inicial","A ação do usuário","O resultado esperado","O nome da funcionalidade"],"c":2,"e":"Dado = contexto · Quando = ação · Então = resultado."},
+      {"p":"Por que ter POUCOS testes E2E?","o":["São proibidos","São lentos e frágeis","Não encontram bugs","Só o cliente pode rodar"],"c":1,"e":"Base larga de unitários, poucos E2E nos fluxos críticos."}
+    ]'></div>
+  </section>
+
+  <!-- 21 PRATICA -->
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// prática · 90 min</span><h2 class="tit enx">Mão na massa: subindo de nível</h2></header>
+    <ul class="lista">
+      <li data-s="1">Desenhem a <b>pirâmide de testes</b> do projeto da turma</li>
+      <li data-s="2">Escrevam <b>1 teste de integração</b> (rota + banco em memória)</li>
+      <li data-s="3">Escrevam <b>2 cenários Gherkin</b> como critérios de aceitação</li>
+      <li data-s="4">Bônus: automatizem 1 cenário com <b>Playwright</b></li>
+      <li data-s="5">Troquem com outra dupla: ela faz o “aceite” 🤝</li>
+    </ul>
+<pre class="code en" style="--d:300"><span class="kw c"># aceite.feature</span>
+<span class="k">Funcionalidade:</span> Cadastro de aluno
+  <span class="k">Cenário:</span> Média abaixo de 6
+    <span class="k">Dado</span> que estou na tela de cadastro
+    <span class="k">Quando</span> informo a média 5,9
+    <span class="k">E</span> clico em salvar
+    <span class="k">Então</span> vejo a situação <span class="s">"Reprovado"</span></pre>
+  </section>
+
+  <!-- 22 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Software pronto é</span><br><span class="en destaque" style="--d:200" data-digita="software aceito por quem usa." data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:900">Próxima aula → Técnicas: <b>regressão e teste paralelo</b></p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+  function confete(n = 60) {
+    const cores = ["#D7141D", "#0A8A94", "#1a1a1a", "#C26A00"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      c.className = "confete";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = cores[i % cores.length];
+      c.style.animationDelay = Math.random() * .5 + "s";
+      c.style.animationDuration = 1.2 + Math.random() * 1.2 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }
+  }
+
+  /* Quiz genérico */
+  document.querySelectorAll("[data-quiz]").forEach(box => {
+    const qs = JSON.parse(box.dataset.quiz);
+    let i = 0, pts = 0;
+    function render() {
+      if (i >= qs.length) {
+        box.innerHTML = `<div class="pergunta">Placar: ${pts}/${qs.length} ${pts === qs.length ? "🏆 Perfeito!" : pts >= qs.length / 2 ? "👏 Mandou bem!" : "📚 Bora revisar!"}</div>
+          <div class="nav"><span>Fim do quiz</span><button class="on" data-reini>↺ Refazer</button></div>`;
+        box.querySelector("[data-reini]").onclick = () => { i = 0; pts = 0; render(); };
+        if (pts === qs.length) confete(90);
+        return;
+      }
+      const q = qs[i];
+      box.innerHTML = `<div class="pergunta">${q.p}</div>
+        <div class="ops">${q.o.map((o, k) => `<button data-k="${k}"><b>${"ABCD"[k]}</b>${o}</button>`).join("")}</div>
+        <div class="explica"></div>
+        <div class="nav"><span>Pergunta ${i + 1} de ${qs.length} · ${pts} ponto(s)</span><button data-prox>Próxima →</button></div>`;
+      const bts = box.querySelectorAll(".ops button");
+      bts.forEach(b => b.onclick = () => {
+        const k = +b.dataset.k;
+        bts.forEach(x => x.disabled = true);
+        bts[q.c].classList.add("certa");
+        if (k === q.c) { pts++; confete(30); } else b.classList.add("errada");
+        const ex = box.querySelector(".explica");
+        ex.innerHTML = (k === q.c ? "✅ <b>Isso!</b> " : "❌ <b>Quase.</b> ") + q.e;
+        ex.classList.add("on");
+        box.querySelector(".nav span").textContent = `Pergunta ${i + 1} de ${qs.length} · ${pts} ponto(s)`;
+        box.querySelector("[data-prox]").classList.add("on");
+      });
+      box.querySelector("[data-prox]").onclick = () => { i++; render(); };
+    }
+    render();
+  });
+
+  /* Estratégias de integração */
+  const EST = {
+    big:    { passos: [["A","B","C","D","E","F","G"]], dub: [], txt: "<b>Big bang:</b> junta tudo de uma vez e testa. Simples de organizar, mas quando falha… boa sorte para descobrir onde. Só serve para sistemas pequenos." },
+    top:    { passos: [["A"],["B","C"],["D","E","F","G"]], dub: ["B","C","D","E","F","G"], txt: "<b>Top-down:</b> começa pela TELA e desce. Os módulos de baixo que ainda não existem viram <b>stubs</b>. Vantagem: cedo já dá para ver o fluxo principal." },
+    bottom: { passos: [["D","E","F","G"],["B","C"],["A"]], dub: ["A","B","C"], txt: "<b>Bottom-up:</b> começa pelas peças de base (estoque, frete, banco) e sobe. Quem ainda não existe em cima vira <b>driver</b>. Vantagem: a base fica sólida cedo." },
+    sand:   { passos: [["A","D","E","F","G"],["B","C"]], dub: ["B","C"], txt: "<b>Sanduíche (híbrida):</b> integra o topo e a base em paralelo e se encontra no meio. Usa stubs e drivers. Comum em sistemas grandes." }
+  };
+  const nos = n => document.querySelector(`#arvore .no[data-n="${n}"]`);
+  let timers = [];
+  document.querySelectorAll("#estrategias [data-est]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    timers.forEach(clearTimeout); timers = [];
+    document.querySelectorAll("#estrategias [data-est]").forEach(x => x.classList.toggle("at", x === b));
+    const est = EST[b.dataset.est];
+    document.querySelectorAll("#arvore .no").forEach(g => { g.classList.remove("on"); g.classList.toggle("dub", est.dub.includes(g.dataset.n)); });
+    document.querySelectorAll("#arvore line").forEach(l => l.classList.remove("on"));
+    document.getElementById("expEst").innerHTML = est.txt;
+    const feitos = new Set();
+    est.passos.forEach((grupo, k) => timers.push(setTimeout(() => {
+      grupo.forEach(n => { feitos.add(n); const g = nos(n); g.classList.remove("dub"); g.classList.add("on"); });
+      document.querySelectorAll("#arvore line").forEach(l => { const [x, y] = l.dataset.l; if (feitos.has(x) && feitos.has(y)) l.classList.add("on"); });
+    }, 500 + k * 900)));
+  });
+
+  /* Gherkin */
+  const GK = [
+    ["Dado que o aluno tirou 6, 6 e 6", 0], ["Quando o sistema calcula a média", 1], ["Então a situação deve ser \"Aprovado\"", 2],
+    ["E clica no botão da cor favorita", -1]
+  ];
+  const ordem = [3, 0, 2, 1];
+  const gkTela = document.getElementById("gkTela"), gkPecas = document.getElementById("gkPecas"), gkInfo = document.getElementById("gkInfo");
+  let gkPasso = 0;
+  const BASE = gkTela.innerHTML;
+  function gkMontar() {
+    gkTela.innerHTML = BASE; gkPasso = 0; gkPecas.innerHTML = "";
+    ordem.forEach(k => {
+      const [txt, pos] = GK[k];
+      const b = document.createElement("button"); b.textContent = txt;
+      b.onclick = e => {
+        e.stopPropagation();
+        if (pos === gkPasso) {
+          const [kw, ...resto] = txt.split(" ");
+          gkTela.innerHTML += `    <span class="kw">${kw}</span> ${resto.join(" ")}\n`;
+          b.classList.add("usado"); gkPasso++;
+          gkInfo.innerHTML = ["", "✅ Contexto definido. Agora a <b>ação</b>.", "✅ Ação definida. Agora o <b>resultado esperado</b>.", "🏆 <b>Cenário pronto!</b> Isso vira um critério de aceitação — e pode virar teste automático (Cucumber, behave)."][gkPasso];
+          if (gkPasso === 3) { gkTela.innerHTML += `\n<span class="ok">✔ 1 cenário · 3 passos</span>`; confete(80); }
+        } else {
+          b.classList.remove("erro"); void b.offsetWidth; b.classList.add("erro");
+          gkInfo.innerHTML = pos === -1 ? "😅 Essa linha não tem relação com o critério. Cenário bom é focado no comportamento." : "❌ Fora de ordem. Lembre: <b>Dado → Quando → Então</b>.";
+        }
+      };
+      gkPecas.appendChild(b);
+    });
+    const r = document.createElement("button"); r.textContent = "↺ Recomeçar"; r.style.borderStyle = "dashed";
+    r.onclick = e => { e.stopPropagation(); gkMontar(); gkInfo.innerHTML = "Clique nas linhas na ordem certa: <b>Dado</b> → <b>Quando</b> → <b>Então</b>."; };
+    gkPecas.appendChild(r);
+  }
+  gkMontar();
+
+  /* Jogo: qual nível? */
+  const NOME = { U: "unitário", I: "integração", S: "sistema", A: "aceitação" };
+  const REQS = [
+    ["Testar se calcular_media(6, 6, 6) retorna 6", "U", "Uma função isolada."],
+    ["Testar se a rota /alunos salva o aluno no banco", "I", "Rota + banco conversando."],
+    ["A cliente usa o sistema por uma semana e assina o aceite", "A", "Quem decide é quem vai usar."],
+    ["Um robô faz login, cadastra um aluno e gera o boletim", "S", "Fluxo completo de ponta a ponta."],
+    ["Verificar se o app recebe certo a resposta da API dos Correios", "I", "Integração de sistemas."],
+    ["Testar a classe Carrinho com o banco substituído por um mock", "U", "Dependência trocada por dublê: isolado."],
+    ["A escola confere se o sistema cumpre o que estava no contrato", "A", "Aceitação contratual."],
+    ["A equipe de QA testa o sistema todo em homologação contra os requisitos", "S", "Sistema completo contra os requisitos."]
+  ];
+  let ri = -1, rp = 0, travado = false;
+  const reqTxt = document.getElementById("reqTxt");
+  function proxReq() {
+    ri++; reqTxt.classList.remove("ok", "nok");
+    if (ri >= REQS.length) {
+      reqTxt.innerHTML = `Fim! ${rp}/${REQS.length} ${rp >= 7 ? "🏆" : rp >= 5 ? "👏" : "📚"} — clique para jogar de novo`;
+      document.getElementById("reqExp").textContent = "Pergunte sempre: qual o tamanho do que está sendo testado?";
+      if (rp >= 7) confete(90);
+      ri = -2; return;
+    }
+    reqTxt.textContent = "“" + REQS[ri][0] + "”";
+    document.getElementById("reqExp").textContent = `Situação ${ri + 1} de ${REQS.length}`;
+  }
+  document.querySelectorAll("#classifica .botoes button").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    if (travado) return;
+    if (ri < 0) { rp = 0; ri = -1; document.getElementById("reqPts").textContent = `0/${REQS.length}`; proxReq(); return; }
+    const [, r, why] = REQS[ri];
+    const ok = b.dataset.r === r;
+    if (ok) rp++;
+    reqTxt.classList.add(ok ? "ok" : "nok");
+    document.getElementById("reqExp").textContent = (ok ? "✅ " : "❌ Era " + NOME[r] + ". ") + why;
+    document.getElementById("reqPts").textContent = `${rp}/${REQS.length}`;
+    travado = true;
+    setTimeout(() => { travado = false; proxReq(); }, 1700);
+  });
+
+  Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
+</script>
+</body>
+</html>
