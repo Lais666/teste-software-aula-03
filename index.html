@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 03 — Teste de Software: integração, sistema e aceitação</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/devcode.css">
 <style>
   :root { --acento:#D7141D; --acento2:#0A8A94; }
   .slide > p, .slide > h1, .slide > figure { margin:0; }
@@ -103,8 +104,8 @@
 
   /* codigo integracao */
   #codint .code { left:96px; top:260px; width:900px; font-size:19px; line-height:1.5; }
-  #codint .lado { left:1040px; top:260px; width:396px; }
-  #codint .lado2 { left:1040px; top:530px; width:396px; }
+  #codint .lado { left:1090px; top:252px; width:346px; }
+  #codint .lado2 { left:1090px; top:525px; width:346px; }
   #codint .lado, #codint .lado2 { padding:24px 28px; gap:10px; }
   #codint .lado h3, #codint .lado2 h3 { font-size:34px; }
 
@@ -172,6 +173,21 @@
   #pratica .lista li { font-size:25px; padding:13px 0 13px 34px; }
   #pratica .code { left:900px; top:270px; width:604px; font-size:20px; line-height:1.5; }
 
+  #stubdriver .ex2 { font:600 22px/1.35 var(--txt); color:var(--acento2); background:#f3f3ee; padding:12px 14px; border-radius:10px; }
+  .dcbox { position:absolute; }
+  #codint .dcbox { left:96px; top:252px; width:960px; height:545px; }
+  #codint .dc .dc-row { padding:1px 4px; } #codint .dc .dc-row > span { min-height:26px; padding:3px 6px; }
+  #codint .dc .dc-main { gap:3px; } #codint .lado, #codint .lado2 { padding:22px 24px; gap:8px; } #codint .lado h3, #codint .lado2 h3 { font-size:30px; }
+  #codint .lado, #codint .lado2 { left:1090px; width:346px; }
+  #e2e .dcbox { left:96px; top:252px; width:900px; height:520px; }
+  #e2e .ferr { left:1040px; top:262px; width:396px; }
+  #e2e .ferr .btn2 { font:700 21px/1 var(--txt); padding:16px; border-radius:12px; border:3px solid var(--acento2); background:var(--acento2); color:#fff; cursor:pointer; }
+  #gk2dc .gk { left:96px; top:258px; width:560px; background:#0E1113; color:#E8EAE3; font:500 22px/1.6 var(--mono); padding:24px 28px; border-left:6px solid var(--acento); box-shadow:var(--sombra); white-space:pre-wrap; }
+  #gk2dc .gk .kw { color:#FF7A90; } #gk2dc .gk .l { display:block; border-radius:6px; padding:0 6px; transition:.3s; }
+  #gk2dc .gk .l.luz { background:rgba(10,138,148,.4); }
+  #gk2dc .dcbox { left:700px; top:252px; width:804px; height:470px; }
+  #gk2dc .rodape { left:96px; top:742px; width:1380px; font:500 22px/1.35 var(--txt); color:var(--tinta2); }
+  #pratica .dcbox { left:860px; top:252px; width:644px; height:530px; }
   #fim h1 { left:96px; top:240px; width:1300px; font-size:130px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
 </style>
@@ -186,7 +202,7 @@
     <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 03</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>INTEGRAÇÃO,</span><span class="en" style="--d:300">SISTEMA E</span><span class="en destaque" style="--d:420">ACEITAÇÃO</span></h1>
     <p class="sub en" style="--d:600">Quando as peças funcionam sozinhas… mas precisam funcionar juntas.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; pytest tests/integracao -v</div>
+    <div class="term en term-cursor" style="--d:800">● Executar suíte · Sistema</div>
   </section>
 
   <!-- 2 REVISAO -->
@@ -270,35 +286,18 @@
     <header class="cab"><span class="cod">// dublês da integração</span><h2 class="tit enx">Stub × driver</h2></header>
     <div class="grade2">
       <div class="card canto enx" style="--d:200"><h3>Stub</h3><p class="q">Finge ser quem é CHAMADO (embaixo)</p><p>Usado no <b>top-down</b>: a tela já existe, o módulo de frete ainda não.</p>
-<pre class="code"><span class="k">def</span> <span class="f">frete_stub</span>(cep):
-    <span class="k">return</span> <span class="n">10.0</span>  <span class="c"># resposta fixa</span></pre></div>
+<p class="ex2">Ex.: um “frete falso” que sempre responde R$ 10.</p></div>
       <div class="card canto enr" style="--d:350"><h3>Driver</h3><p class="q">Finge ser quem CHAMA (em cima)</p><p>Usado no <b>bottom-up</b>: o módulo de frete existe, a tela ainda não.</p>
-<pre class="code"><span class="c"># driver: chama o módulo real</span>
-<span class="k">for</span> cep <span class="k">in</span> [<span class="s">"01001000"</span>, <span class="s">"69900000"</span>]:
-    <span class="f">print</span>(cep, calcular_frete(cep))</pre></div>
+<p class="ex2">Ex.: uma página de teste com só um botão que chama o cálculo de frete.</p></div>
     </div>
   </section>
 
-  <!-- 9 CODIGO INTEGRACAO -->
-  <section class="slide" id="codint" data-nome="Integração no código">
-    <header class="cab"><span class="cod">// pytest + Flask + SQLite</span><h2 class="tit enx">Integração no código</h2></header>
-<pre class="code en" style="--d:200"><span class="k">import</span> pytest
-<span class="k">from</span> app <span class="k">import</span> criar_app
-
-@pytest.fixture
-<span class="k">def</span> <span class="f">cliente</span>():
-    app = criar_app(banco=<span class="s">"sqlite:///:memory:"</span>)
-    <span class="k">return</span> app.test_client()
-
-<span class="k">def</span> <span class="f">test_cadastrar_e_listar_aluno</span>(cliente):
-    r = cliente.post(<span class="s">"/alunos"</span>, json={<span class="s">"nome"</span>: <span class="s">"Ana"</span>, <span class="s">"media"</span>: <span class="n">7</span>})
-    <span class="k">assert</span> r.status_code == <span class="n">201</span>
-
-    r = cliente.get(<span class="s">"/alunos"</span>)
-    <span class="k">assert</span> r.json[<span class="n">0</span>][<span class="s">"nome"</span>] == <span class="s">"Ana"</span>
-    <span class="k">assert</span> r.json[<span class="n">0</span>][<span class="s">"situacao"</span>] == <span class="s">"Aprovado"</span></pre>
-    <div class="lado card canto" data-s="1"><div class="icw" data-ic="banco"></div><h3>O que muda?</h3><p>Rota + regra + banco <b>de verdade</b>, juntos. Só o banco é temporário.</p></div>
-    <div class="lado2 card canto" data-s="2"><div class="icw" data-ic="alvo"></div><h3>O que pega?</h3><p>Campo com nome errado, JSON mal formado, SQL quebrado.</p></div>
+  <!-- 9 INTEGRACAO NO DEV CODE -->
+  <section class="slide" id="codint" data-nome="Integração no DEV CODE">
+    <header class="cab"><span class="cod">// login → cadastro → lista</span><h2 class="tit enx">Integração no DEV CODE</h2></header>
+    <div class="dcbox compacto en" style="--d:200" id="dcInt"></div>
+    <div class="lado card canto" data-s="1"><div class="icw" data-ic="repete"></div><h3>O que muda?</h3><p>O caso atravessa <b>3 partes</b>: login, cadastro e lista. Testa se elas conversam.</p></div>
+    <div class="lado2 card canto" data-s="2"><div class="icw" data-ic="alvo"></div><h3>Repare</h3><p>Não tem “Abrir página”: se o caso não começa com ela, o DEV CODE <b>abre a URL base sozinho</b>.</p></div>
   </section>
 
   <!-- 10 QUIZ 1 -->
@@ -328,21 +327,13 @@
   </section>
 
   <!-- 12 E2E -->
-  <section class="slide" id="e2e" data-nome="E2E com Playwright">
-    <header class="cab"><span class="cod">// robô no navegador</span><h2 class="tit enx">E2E com Playwright</h2></header>
-<pre class="code en" style="--d:200"><span class="k">from</span> playwright.sync_api <span class="k">import</span> Page, expect
-
-<span class="k">def</span> <span class="f">test_aluno_ve_aprovacao</span>(page: Page):
-    page.goto(<span class="s">"http://localhost:5000"</span>)
-    page.get_by_label(<span class="s">"Nome"</span>).fill(<span class="s">"Ana"</span>)
-    page.get_by_label(<span class="s">"Média"</span>).fill(<span class="s">"7"</span>)
-    page.get_by_role(<span class="s">"button"</span>, name=<span class="s">"Salvar"</span>).click()
-
-    expect(page.get_by_text(<span class="s">"Ana — Aprovado"</span>)).to_be_visible()</pre>
+  <section class="slide" id="e2e" data-nome="Suíte de sistema">
+    <header class="cab"><span class="cod">// robô no navegador</span><h2 class="tit enx">Teste de sistema no DEV CODE</h2></header>
+    <div class="dcbox en" style="--d:200" id="dcSis"></div>
     <div class="ferr">
-      <div class="card canto" data-s="1"><h3>Playwright</h3><p>Python, JS, Java, .NET. Espera os elementos sozinho.</p></div>
-      <div class="card canto" data-s="2"><h3>Selenium</h3><p>O veterano: muitas linguagens e navegadores.</p></div>
-      <div class="card canto" data-s="3"><h3>Cypress</h3><p>Focado em JavaScript, roda dentro do navegador.</p></div>
+      <button class="btn2" id="sisRodar">▶ Executar suíte</button>
+      <div class="card canto" data-s="1"><h3>Selenium</h3><p>O padrão do mercado: o <b>Selenium IDE</b> grava e repete, o <b>WebDriver</b> faz o mesmo em código.</p></div>
+      <div class="card canto" data-s="2"><h3>DEV CODE</h3><p>Mesma ideia do Selenium IDE. Por baixo, controla o <b>Edge</b> do computador.</p></div>
     </div>
   </section>
 
@@ -408,6 +399,14 @@
     <p class="info" id="gkInfo">Clique nas linhas na ordem certa: <b>Dado</b> (contexto) → <b>Quando</b> (ação) → <b>Então</b> (resultado).</p>
   </section>
 
+  <!-- 17b GHERKIN → DEV CODE -->
+  <section class="slide" id="gk2dc" data-nome="Do Gherkin ao DEV CODE">
+    <header class="cab"><span class="cod">// critério vira caso</span><h2 class="tit enx">Do Gherkin ao DEV CODE</h2></header>
+<pre class="gk en" style="--d:200"><span class="l" data-g="0"><span class="kw">Cenário:</span> Aluno aprovado com média exata</span><span class="l" data-g="1">  <span class="kw">Dado</span> que estou na calculadora de média</span><span class="l" data-g="2">  <span class="kw">E</span> informo as notas 6, 6 e 6</span><span class="l" data-g="3">  <span class="kw">Quando</span> clico em Calcular</span><span class="l" data-g="4">  <span class="kw">Então</span> vejo a situação "Aprovado"</span></pre>
+    <div class="dcbox en" style="--d:300" id="dcGk"></div>
+    <p class="rodape" data-s="4">✅ <b>Dado</b> → Abrir página/Digitar · <b>Quando</b> → Clicar · <b>Então</b> → Verificar. O nome do cenário vira o nome do caso.</p>
+  </section>
+
   <!-- 18 CLASSIFICA -->
   <section class="slide" id="classifica" data-nome="Jogo: qual nível?">
     <header class="cab"><span class="cod">// jogo rápido</span><h2 class="tit enx">Qual é o nível?</h2></header>
@@ -448,21 +447,15 @@
 
   <!-- 21 PRATICA -->
   <section class="slide" id="pratica" data-nome="Mão na massa">
-    <header class="cab"><span class="cod">// prática · 90 min</span><h2 class="tit enx">Mão na massa: subindo de nível</h2></header>
-    <ul class="lista">
-      <li data-s="1">Desenhem a <b>pirâmide de testes</b> do projeto da turma</li>
-      <li data-s="2">Escrevam <b>1 teste de integração</b> (rota + banco em memória)</li>
-      <li data-s="3">Escrevam <b>2 cenários Gherkin</b> como critérios de aceitação</li>
-      <li data-s="4">Bônus: automatizem 1 cenário com <b>Playwright</b></li>
-      <li data-s="5">Troquem com outra dupla: ela faz o “aceite” 🤝</li>
+    <header class="cab"><span class="cod">// prática · 90 min · DEV CODE</span><h2 class="tit enx">Mão na massa: subindo de nível</h2></header>
+    <ul class="lista" style="width:720px">
+      <li data-s="1">Desenhem a <b>pirâmide de testes</b> do Escola Nota10</li>
+      <li data-s="2">Suíte <b>Integração</b>: login → cadastro → aluno na lista</li>
+      <li data-s="3">Escrevam <b>2 cenários Gherkin</b> e transformem em casos</li>
+      <li data-s="4">Suíte <b>Sistema</b>: login inválido, nome vazio, nota 11</li>
+      <li data-s="5"><b>Executar tudo</b> e troquem o relatório com outra dupla: ela dá o “aceite” 🤝</li>
     </ul>
-<pre class="code en" style="--d:300"><span class="kw c"># aceite.feature</span>
-<span class="k">Funcionalidade:</span> Cadastro de aluno
-  <span class="k">Cenário:</span> Média abaixo de 6
-    <span class="k">Dado</span> que estou na tela de cadastro
-    <span class="k">Quando</span> informo a média 5,9
-    <span class="k">E</span> clico em salvar
-    <span class="k">Então</span> vejo a situação <span class="s">"Reprovado"</span></pre>
+    <div class="dcbox compacto en" style="--d:300" id="dcPratica"></div>
   </section>
 
   <!-- 22 FIM -->
@@ -473,6 +466,7 @@
 
 </div>
 <script src="deck/deck.js?v=2"></script>
+<script src="deck/devcode.js"></script>
 <script>
   function confete(n = 60) {
     const cores = ["#D7141D", "#0A8A94", "#1a1a1a", "#C26A00"];
@@ -620,6 +614,32 @@
     setTimeout(() => { travado = false; proxReq(); }, 1700);
   });
 
+  /* DEV CODE */
+  const SITE = "https://lais666.github.io/tsf-site-pratica";
+  const INT = [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""], ["Verificar URL", "", "alunos.html"], ["Digitar", "id=nome", "Ana"], ["Digitar", "id=n1", "7"], ["Digitar", "id=n2", "8"], ["Digitar", "id=n3", "9"], ["Clicar", "id=salvar", ""], ["Verificar quantidade", "css=#lista .aluno", "1"]];
+  DC.montar(document.getElementById("dcInt"), { url: SITE + "/v1/", suites: [{ nome: "Integração", casos: ["Cadastro aparece na lista"] }, { nome: "Login", casos: ["Login válido"] }], caso: "Cadastro aparece na lista", etapas: INT });
+  const dcSis = document.getElementById("dcSis");
+  const SIS = ["Login válido", "Login com senha errada", "Cadastrar aluno aprovado", "Cadastro sem nome", "Nota 11 dá erro", "Sair volta ao login"];
+  DC.montar(dcSis, { url: SITE + "/v1/", suites: [{ nome: "Sistema", casos: SIS }], caso: "Login com senha errada", casoSel: 1,
+    etapas: [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "errada"], ["Clicar", "id=entrar", ""], ["Verificar texto", "id=msg-login", "Usuário ou senha inválidos."], ["Verificar URL", "", "index.html"]] });
+  document.getElementById("sisRodar").onclick = e => {
+    e.stopPropagation(); DC.limpar(dcSis);
+    const casos = dcSis.querySelectorAll(".dc-caso");
+    dcSis.querySelector('.dc-btn[data-b="suite"]').classList.add("on");
+    DC.status(dcSis, "Executando suíte Sistema…", "info");
+    casos.forEach((c, i) => setTimeout(() => { casos.forEach(x => x.classList.remove("sel")); c.classList.add("sel", "passou"); }, 300 + i * 450));
+    setTimeout(() => { DC.status(dcSis, `Execução concluída: ${casos.length} casos, todos passaram. Relatório salvo em relatorios/.`, "ok"); confete(50); }, 400 + casos.length * 450);
+  };
+  const GKDC = [["Abrir página", "componente-media.html", "", "DADO"], ["Digitar", "id=n1", "6", "DADO"], ["Digitar", "id=n2", "6", "DADO"], ["Digitar", "id=n3", "6", "DADO"], ["Clicar", "id=calcular", "", "QUANDO"], ["Verificar texto", "id=situacao", "Aprovado", "ENTÃO"]];
+  const dcGk = document.getElementById("dcGk");
+  DC.montar(dcGk, { url: SITE + "/v1/", lateral: false, caso: "Aluno aprovado com média exata", etapas: GKDC });
+  addEventListener("deck:passo", e => {
+    if (e.detail.slide.id !== "gk2dc") return;
+    const p = e.detail.passo, mapa = { 1: [[1, 2], [0, 1, 2, 3]], 2: [[3], [4]], 3: [[4], [5]] };
+    document.querySelectorAll("#gk2dc .gk .l").forEach(l => l.classList.toggle("luz", (mapa[p]?.[0] || []).includes(+l.dataset.g)));
+    DC.luz(dcGk, mapa[p]?.[1] || []);
+  });
+  DC.montar(document.getElementById("dcPratica"), { url: SITE + "/v1/", suites: [{ nome: "Integração", casos: ["Cadastro aparece na lista"] }, { nome: "Sistema", casos: ["Login inválido", "Nome vazio", "Nota 11"] }, { nome: "Aceitação", casos: ["Aprovado com média exata"] }], suiteSel: 2, casoSel: 0, caso: "Aprovado com média exata", etapas: GKDC.map(e => e.slice(0, 3)) });
   Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
 </script>
 </body>
