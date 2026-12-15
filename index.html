@@ -188,6 +188,81 @@
   #gk2dc .dcbox { left:700px; top:252px; width:804px; height:470px; }
   #gk2dc .rodape { left:96px; top:742px; width:1380px; font:500 22px/1.35 var(--txt); color:var(--tinta2); }
   #pratica .dcbox { left:860px; top:252px; width:644px; height:530px; }
+
+  /* ===== revisão 2026-12 ===== */
+  .painelx { position:absolute; background:#fff; border:1px solid var(--linha); border-radius:16px; box-shadow:var(--sombra); }
+  .btnx { font:700 21px/1 var(--txt); padding:15px 20px; border-radius:12px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); cursor:pointer; transition:.2s var(--ease); white-space:nowrap; }
+  .btnx:hover { transform:translateY(-2px); }
+  .btnx.cheio { background:var(--tinta); color:#fff; } .btnx.verm { background:var(--acento); border-color:var(--acento); color:#fff; } .btnx.verde { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .btnx:disabled { opacity:.4; cursor:default; transform:none; }
+  .msgx { position:absolute; margin:0; font:600 23px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* sonda simulada */
+  #sondasim .mod { position:absolute; top:262px; width:430px; padding:20px 24px; display:flex; flex-direction:column; gap:10px; }
+  #sondasim .mA { left:96px; } #sondasim .mB { left:1074px; }
+  #sondasim .mod h3 { margin:0; font:700 25px/1.2 var(--txt); }
+  #sondasim .mod p { margin:0; font:500 18px/1.4 var(--txt); color:var(--tinta2); }
+  #sondasim .ut { font:700 17px/1 var(--mono); padding:10px 12px; border-radius:10px; background:#e6f6ec; color:var(--ok); }
+  #sondasim .meio { position:absolute; left:550px; top:262px; width:500px; height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  #sondasim .pacote { font:700 30px/1 var(--mono); padding:16px 22px; border-radius:12px; background:var(--tinta); color:#fff; transition:transform 1.2s var(--ease); }
+  #sondasim .seta2 { font:700 18px/1.3 var(--txt); color:var(--cinza); text-align:center; }
+  #sondasim .orb { position:absolute; left:550px; top:520px; width:500px; height:170px; }
+  #sondasim .ctl { position:absolute; left:96px; top:560px; width:430px; display:flex; flex-direction:column; gap:10px; }
+  #sondasim .ctl label { font:600 19px/1.3 var(--txt); display:flex; gap:8px; align-items:center; cursor:pointer; }
+  #sondasim .res { position:absolute; left:1074px; top:560px; width:430px; font:600 21px/1.4 var(--txt); }
+  #sondasim .msgx { left:96px; top:720px; width:1408px; }
+
+  /* big bang x incremental */
+  #bbsim .lado2 { position:absolute; top:262px; width:690px; padding:20px 24px; display:flex; flex-direction:column; gap:12px; }
+  #bbsim .l1 { left:96px; } #bbsim .l2 { left:814px; }
+  #bbsim h3 { margin:0; font:700 25px/1.2 var(--txt); }
+  #bbsim .cadeia { display:flex; gap:6px; align-items:center; flex-wrap:wrap; min-height:56px; }
+  #bbsim .cadeia span { font:700 16px/1 var(--txt); padding:12px 10px; border-radius:10px; background:#eee; color:#999; transition:.3s; }
+  #bbsim .cadeia span.on { background:#0A8A94; color:#fff; } #bbsim .cadeia span.sus { background:#fff3d6; color:#8a5a00; outline:2px dashed #E0A100; } #bbsim .cadeia span.culp { background:var(--acento); color:#fff; }
+  #bbsim .cadeia i { font-style:normal; color:var(--cinza); }
+  #bbsim .st { font:600 20px/1.4 var(--txt); color:var(--tinta2); min-height:86px; }
+  #bbsim .msgx { left:96px; top:690px; width:1408px; }
+
+  /* contrato entre módulos */
+  #contrato .mod { position:absolute; top:262px; width:520px; padding:20px 24px; display:flex; flex-direction:column; gap:10px; }
+  #contrato .mA { left:96px; } #contrato .mB { left:984px; }
+  #contrato .mod h3 { margin:0; font:700 24px/1.2 var(--txt); }
+  #contrato .opc { display:flex; gap:8px; flex-wrap:wrap; }
+  #contrato .opc button { font:600 17px/1.2 var(--mono); padding:9px 12px; border-radius:10px; border:2px solid var(--linha); background:#fff; cursor:pointer; }
+  #contrato .opc button.on { border-color:var(--tinta); background:var(--tinta); color:#fff; }
+  #contrato .ut { font:700 16px/1 var(--mono); padding:9px 12px; border-radius:10px; background:#e6f6ec; color:var(--ok); }
+  #contrato .fio { position:absolute; left:640px; top:262px; width:320px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+  #contrato .fio .dado { font:700 26px/1.2 var(--mono); padding:14px 18px; border-radius:12px; background:#14171c; color:#9be28f; min-width:220px; }
+  #contrato .res { position:absolute; left:96px; top:580px; width:1408px; font:600 23px/1.4 var(--txt); min-height:70px; }
+  #contrato .msgx { left:96px; top:690px; width:1408px; font-size:21px; color:var(--cinza); }
+
+  /* aceite: personas */
+  #uatsim .pers { position:absolute; left:96px; top:262px; width:420px; display:flex; flex-direction:column; gap:12px; }
+  #uatsim .pers button { text-align:left; display:flex; gap:14px; align-items:center; padding:14px 16px; border-radius:14px; border:2px solid var(--linha); background:#fff; cursor:pointer; font:700 21px/1.2 var(--txt); transition:.2s; }
+  #uatsim .pers button small { display:block; font:500 16px/1.3 var(--txt); color:var(--cinza); }
+  #uatsim .pers button .av { font-size:40px; }
+  #uatsim .pers button.on { border-color:var(--tinta); box-shadow:0 6px 0 var(--tinta); }
+  #uatsim .pers button.ok { background:#e6f6ec; } #uatsim .pers button.nok { background:#fdeaea; }
+  #uatsim .palco { position:absolute; left:560px; top:262px; width:944px; min-height:400px; padding:22px 26px; display:flex; flex-direction:column; gap:12px; }
+  #uatsim .palco .tag2 { font:700 15px/1 var(--mono); letter-spacing:.1em; color:var(--ok); }
+  #uatsim .palco .fala { font:600 24px/1.4 var(--txt); }
+  #uatsim .palco .passo { font:500 19px/1.4 var(--mono); color:var(--tinta2); opacity:0; animation:aparece .3s forwards; }
+  #uatsim .palco .ver { font:700 24px/1.3 var(--txt); opacity:0; animation:aparece .3s forwards; }
+  @keyframes aparece { to { opacity:1; } }
+  #uatsim .msgx { left:96px; top:700px; width:1408px; }
+
+  /* ambientes */
+  #ambientes .trilho { position:absolute; left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  #ambientes .amb { padding:22px; border-radius:16px; border:2px solid var(--linha); background:#fff; cursor:pointer; transition:.25s var(--ease); position:relative; }
+  #ambientes .amb:hover { transform:translateY(-4px); }
+  #ambientes .amb.on { border-color:var(--tinta); box-shadow:0 8px 0 var(--tinta); }
+  #ambientes .amb b { display:block; font:400 44px/1 var(--tit); color:var(--acento); }
+  #ambientes .amb h3 { margin:8px 0 4px; font:700 24px/1.2 var(--txt); }
+  #ambientes .amb p { margin:0; font:500 17px/1.35 var(--txt); color:var(--cinza); }
+  #ambientes .amb:not(:last-child)::after { content:"→"; position:absolute; right:-17px; top:40%; font:700 28px/1 var(--txt); color:var(--acento); }
+  #ambientes .det { position:absolute; left:96px; top:520px; width:1408px; padding:22px 26px; font:500 22px/1.45 var(--txt); min-height:170px; }
+  #ambientes .det h3 { margin:0 0 8px; font:700 26px/1.2 var(--txt); }
+
   #fim h1 { left:96px; top:240px; width:1300px; font-size:130px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
 </style>
@@ -228,6 +303,19 @@
     <p class="moral" data-s="3">💥 A sonda entrou baixo demais na atmosfera de Marte e foi perdida. Um teste de <b>integração</b> teria pego.</p>
     <figure class="foto zoom" style="--d:200"><img src="img/sonda.png" alt="" class="img-fallback"><span class="tag">erro de interface</span></figure>
   </section>
+
+  <!-- SONDA: SIMULAÇÃO -->
+  <section class="slide" id="sondasim" data-nome="Simulação: a sonda">
+    <header class="cab"><span class="cod">// simulação · Mars Climate Orbiter</span><h2 class="tit enx">Teste unitário passa. E a integração?</h2></header>
+    <div class="mod mA painelx en" style="--d:150"><h3>🛰️ Módulo A · solo</h3><p>Calcula o impulso dos motores e envia para a sonda.</p><span class="ut">✅ teste unitário: 100 lbf·s</span></div>
+    <div class="meio en" style="--d:250"><div class="pacote" id="soPac">100</div><div class="seta2" id="soSeta">o número viaja sem unidade →</div></div>
+    <div class="mod mB painelx en" style="--d:350"><h3>🧭 Módulo B · navegação</h3><p>Recebe o impulso e corrige a rota da sonda.</p><span class="ut">✅ teste unitário: 100 N·s</span></div>
+    <svg class="orb en" style="--d:400" viewBox="0 0 500 170"><circle cx="250" cy="230" r="150" fill="#C2552D"/><path id="soAlvo" d="M10 40 Q250 -10 490 40" fill="none" stroke="#1f9d55" stroke-width="3" stroke-dasharray="8 6"/><path id="soRota" d="M10 40 Q250 -10 490 40" fill="none" stroke="#111" stroke-width="4" style="transition:d 1s"/><text x="250" y="160" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">MARTE</text></svg>
+    <div class="ctl en" style="--d:450"><button class="btnx cheio" id="soInt">▶ Rodar teste de integração</button><label><input type="checkbox" id="soConv"> Corrigir a interface: converter lbf·s → N·s (× 4,45)</label></div>
+    <div class="res en" style="--d:500" id="soRes">Cada módulo passou no seu teste. Agora conecte os dois.</div>
+    <p class="msgx" data-s="1">💡 Os dois testes unitários estavam <b>certos para o seu módulo</b>. O defeito estava na <b>interface</b>: ninguém testou o número passando de um para o outro. A rota planejada era a ~226 km de Marte; a sonda passou a ~57 km e se perdeu.</p>
+  </section>
+
 
   <!-- 4 IMPACTO -->
   <section class="slide impacto" id="impacto1" data-nome="Peças boas">
@@ -281,6 +369,15 @@
     <div class="legenda en" style="--d:400">■ teal = integrado e testado · ┅ vermelho tracejado = substituído por dublê</div>
   </section>
 
+  <!-- BIG BANG x INCREMENTAL -->
+  <section class="slide" id="bbsim" data-nome="Simulação: big bang × incremental">
+    <header class="cab"><span class="cod">// simulação · onde está o defeito?</span><h2 class="tit enx">Big bang × incremental</h2></header>
+    <div class="lado2 l1 painelx en" style="--d:150"><h3>💣 Big bang: junta tudo de uma vez</h3><div class="cadeia" id="bbA"></div><div class="st" id="bbAst">6 módulos, todos ligados ao mesmo tempo.</div><button class="btnx verm" id="bbAbtn">▶ Integrar tudo e testar</button></div>
+    <div class="lado2 l2 painelx en" style="--d:250"><h3>🧱 Incremental: um módulo por vez</h3><div class="cadeia" id="bbB"></div><div class="st" id="bbBst">Adicione um módulo e teste. Repita.</div><div style="display:flex;gap:10px"><button class="btnx verde" id="bbBbtn">➕ Adicionar próximo e testar</button><button class="btnx" id="bbZ">↺</button></div></div>
+    <p class="msgx en" style="--d:400" id="bbMsg">Um dos módulos tem um defeito de interface. Qual lado acha mais rápido <b>onde</b> ele está?</p>
+  </section>
+
+
   <!-- 8 STUB DRIVER -->
   <section class="slide" id="stubdriver" data-nome="Stub × Driver">
     <header class="cab"><span class="cod">// dublês da integração</span><h2 class="tit enx">Stub × driver</h2></header>
@@ -299,6 +396,17 @@
     <div class="lado card canto" data-s="1"><div class="icw" data-ic="repete"></div><h3>O que muda?</h3><p>O caso atravessa <b>3 partes</b>: login, cadastro e lista. Testa se elas conversam.</p></div>
     <div class="lado2 card canto" data-s="2"><div class="icw" data-ic="alvo"></div><h3>Repare</h3><p>Não tem “Abrir página”: se o caso não começa com ela, o DEV CODE <b>abre a URL base sozinho</b>.</p></div>
   </section>
+
+  <!-- CONTRATO ENTRE MÓDULOS -->
+  <section class="slide" id="contrato" data-nome="Simulação: o combinado entre módulos">
+    <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">O combinado entre os módulos</h2></header>
+    <div class="mod mA painelx en" style="--d:150"><h3>📝 Cadastro de notas</h3><span style="font:600 17px/1.3 var(--txt);color:var(--cinza)">Como o cadastro envia a nota 7,5?</span><div class="opc" id="ctA"><button data-v="7.5" class="on">7.5 (número)</button><button data-v="&quot;7,5&quot;">"7,5" (texto)</button><button data-v="75">75 (×10)</button></div><span class="ut">✅ teste unitário do cadastro passa</span></div>
+    <div class="fio en" style="--d:250"><span style="font:700 15px/1 var(--mono);letter-spacing:.1em;color:var(--cinza)">O QUE VIAJA</span><div class="dado" id="ctDado">7.5</div><button class="btnx cheio" id="ctRodar">▶ Testar a integração</button></div>
+    <div class="mod mB painelx en" style="--d:350"><h3>🧮 Cálculo da média</h3><span style="font:600 17px/1.3 var(--txt);color:var(--cinza)">O que o cálculo espera receber?</span><div class="opc" id="ctB"><button data-v="num" class="on">número de 0 a 10</button><button data-v="dez">número de 0 a 100</button></div><span class="ut">✅ teste unitário da média passa</span></div>
+    <p class="res en" style="--d:400" id="ctRes">Escolha o formato de cada lado e teste a integração. Média esperada da Ana (7,5 · 7,5 · 7,5): <b>7,5 · Aprovado</b>.</p>
+    <p class="msgx en" style="--d:500">O teste de integração confere o <b>combinado</b> (a interface): formato, unidade, ordem dos campos, o que acontece com erro. Cada lado sozinho pode estar perfeito.</p>
+  </section>
+
 
   <!-- 10 QUIZ 1 -->
   <section class="slide" id="quiz1" data-nome="Quiz 1">
@@ -378,6 +486,15 @@
     </div>
   </section>
 
+  <!-- ACEITE: PERSONAS -->
+  <section class="slide" id="uatsim" data-nome="Simulação: quem dá o aceite?">
+    <header class="cab"><span class="cod">// simulação · teste de aceitação do usuário</span><h2 class="tit enx">E o usuário, aceita?</h2></header>
+    <div class="pers en" style="--d:150" id="uaPers"></div>
+    <div class="palco painelx en" style="--d:250" id="uaPalco"><span class="tag2">✅ SUÍTE DE SISTEMA: 24 DE 24 CASOS PASSARAM</span><p class="fala">Clique em uma pessoa para ela usar o Escola Nota10 do jeito dela.</p></div>
+    <p class="msgx" data-s="1">💡 Teste de sistema confere os <b>requisitos escritos</b>. Teste de aceitação confere a <b>necessidade real</b> de quem usa. É a <b>validação</b> da Aula 01: o produto certo?</p>
+  </section>
+
+
   <!-- 16 ALFA BETA -->
   <section class="slide" id="alfabeta" data-nome="Alfa × beta">
     <header class="cab"><span class="cod">// antes do lançamento</span><h2 class="tit enx">Alfa × beta</h2></header>
@@ -431,6 +548,14 @@
       </tbody>
     </table>
   </section>
+
+  <!-- AMBIENTES -->
+  <section class="slide" id="ambientes" data-nome="Por onde o software passa">
+    <header class="cab"><span class="cod">// ambientes</span><h2 class="tit enx">Por onde o software passa</h2></header>
+    <div class="trilho en" style="--d:150" id="ambTrilho"></div>
+    <div class="det painelx en" style="--d:300" id="ambDet"><h3>👆 Clique em um ambiente</h3>Cada ambiente é uma cópia do sistema com um objetivo. Os níveis de teste acontecem em lugares diferentes.</div>
+  </section>
+
 
   <!-- 20 QUIZ FINAL -->
   <section class="slide" id="quizfinal" data-nome="Quiz final">
@@ -640,6 +765,82 @@
     DC.luz(dcGk, mapa[p]?.[1] || []);
   });
   DC.montar(document.getElementById("dcPratica"), { url: SITE + "/v1/", suites: [{ nome: "Integração", casos: ["Cadastro aparece na lista"] }, { nome: "Sistema", casos: ["Login inválido", "Nome vazio", "Nota 11"] }, { nome: "Aceitação", casos: ["Aprovado com média exata"] }], suiteSel: 2, casoSel: 0, caso: "Aprovado com média exata", etapas: GKDC.map(e => e.slice(0, 3)) });
+
+  /* ===== revisão 2026-12 ===== */
+  const pare = e => e.stopPropagation();
+
+  /* sonda */
+  document.getElementById('soConv').addEventListener('click', pare);
+  document.getElementById('soConv').parentElement.addEventListener('click', pare);
+  document.getElementById('soInt').onclick = e => { pare(e);
+    const conv = document.getElementById('soConv').checked, pac = document.getElementById('soPac'), rota = document.getElementById('soRota'), res = document.getElementById('soRes');
+    pac.textContent = conv ? '445' : '100'; document.getElementById('soSeta').textContent = conv ? '100 lbf·s × 4,45 = 445 N·s →' : 'B lê 100 como N·s (era lbf·s!) →';
+    pac.style.transform = 'translateX(0)'; void pac.offsetWidth; pac.style.transform = 'translateX(150px)';
+    setTimeout(() => { pac.style.transform = '';
+      if (conv) { rota.setAttribute('d', 'M10 40 Q250 -10 490 40'); rota.style.stroke = '#1f9d55'; res.innerHTML = '✅ <b>Integração passou.</b> A correção de rota usa o impulso certo e a sonda fica na órbita planejada.'; confete(40); }
+      else { rota.setAttribute('d', 'M10 40 Q250 150 490 40'); rota.style.stroke = 'var(--acento)'; res.innerHTML = '💥 <b>Falha!</b> B achou que o impulso era 4,45× menor. A rota desceu demais e a sonda entrou na atmosfera.'; }
+    }, 1300); };
+
+  /* big bang x incremental */
+  const MODS = ['Tela', 'Pedido', 'Cliente', 'Estoque', 'Frete', 'E-mail'], CULP = 4;
+  const cad = (id, n, cls) => { document.getElementById(id).innerHTML = MODS.map((m, k) => `<span class="${cls(k)}">${m}</span>`).join('<i>→</i>'); };
+  let bbN = 0, bbT = 0;
+  function bbReset() { bbN = 0; cad('bbA', 0, () => ''); cad('bbB', 0, () => ''); document.getElementById('bbAst').textContent = '6 módulos, todos ligados ao mesmo tempo.'; document.getElementById('bbBst').textContent = 'Adicione um módulo e teste. Repita.'; document.getElementById('bbBbtn').disabled = false; }
+  bbReset();
+  document.getElementById('bbAbtn').onclick = e => { pare(e);
+    cad('bbA', 6, () => 'on'); document.getElementById('bbAst').textContent = 'Testando o sistema todo…';
+    setTimeout(() => { cad('bbA', 6, () => 'sus'); document.getElementById('bbAst').innerHTML = '💥 <b>Falhou.</b> Mas onde? São 6 módulos e 5 conexões suspeitas. Agora é desligar um por um para descobrir.'; }, 900); };
+  document.getElementById('bbBbtn').onclick = e => { pare(e); if (bbN >= 6) return; bbN++;
+    const st = document.getElementById('bbBst');
+    if (bbN - 1 === CULP) { cad('bbB', bbN, k => k < bbN - 1 ? 'on' : k === bbN - 1 ? 'culp' : ''); st.innerHTML = `💥 <b>Falhou ao adicionar ${MODS[CULP]}.</b> Até ${MODS[CULP - 1]} passava: o defeito está na conexão <b>${MODS[CULP - 1]} → ${MODS[CULP]}</b>. Achamos!`; document.getElementById('bbBbtn').disabled = true; confete(40); }
+    else { cad('bbB', bbN, k => k < bbN ? 'on' : ''); st.innerHTML = `✅ ${MODS.slice(0, bbN).join(' + ')}: passou.`; } };
+  document.getElementById('bbZ').onclick = e => { pare(e); bbReset(); };
+
+  /* contrato */
+  let ctA = '7.5', ctB = 'num';
+  ['ctA', 'ctB'].forEach(id => document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = e => { pare(e);
+    document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b));
+    if (id === 'ctA') { ctA = b.dataset.v; document.getElementById('ctDado').textContent = ctA; } else ctB = b.dataset.v; }));
+  document.getElementById('ctRodar').onclick = e => { pare(e);
+    const r = document.getElementById('ctRes');
+    const casos = {
+      '7.5|num': ['ok', '✅ Média 7,5 · Aprovado. Os dois lados combinaram: número de 0 a 10.'],
+      '7.5|dez': ['nok', '❌ Média 0,75 · Reprovado. O cálculo achou que a nota era de 0 a 100. Erro de <b>escala</b>, como na sonda.'],
+      '"7,5"|num': ['nok', '❌ Média NaN (não é número). O cálculo recebeu o <b>texto</b> "7,5" com vírgula e não sabe somar texto.'],
+      '"7,5"|dez': ['nok', '❌ Média NaN. Texto com vírgula e escala diferente: dois defeitos de interface ao mesmo tempo.'],
+      '75|num': ['nok', '❌ Média 75 · Aprovado?! O cálculo esperava 0 a 10 e não validou. Ninguém percebe… até o boletim sair.'],
+      '75|dez': ['ok', '✅ Média 7,5 · Aprovado. Escala diferente do “normal”, mas os dois lados combinaram a mesma.']
+    }[ctA + '|' + ctB];
+    r.innerHTML = casos[1]; r.style.color = casos[0] === 'ok' ? 'var(--ok)' : 'var(--acento)'; if (casos[0] === 'ok') confete(30); };
+
+  /* aceite: personas */
+  const UA = [
+    ['👩‍🏫', 'Profa. Marta', 'professora, usa no celular', [['abre no celular', ''], ['digita 7,5 com vírgula', ''], ['o teclado do celular só mostra vírgula', ''], ['a média sai certa', '']], 'ok', '“Funciona, é rápido e dá para usar no intervalo.” <b>Aceito.</b>'],
+    ['👨‍💼', 'Seu Carlos', 'coordenador, imprime boletins', [['procura “imprimir boletim”', ''], ['não existe essa opção', 'nok'], ['tenta Ctrl+P na lista', ''], ['sai sem as médias', 'nok']], 'nok', '“Eu preciso do boletim impresso para a reunião de pais. Assim não serve.” <b>Rejeitado:</b> faltou um requisito que ninguém escreveu.'],
+    ['🧑‍🦯', 'Júlia', 'aluna, usa leitor de tela', [['leitor de tela lê “botão, botão, botão”', 'nok'], ['os campos não têm rótulo', 'nok'], ['não consegue saber qual é a nota 1', 'nok']], 'nok', '“Não consigo usar sozinha.” <b>Rejeitado</b>, e ainda fere a Lei Brasileira de Inclusão: aceitação <b>regulatória</b>.'],
+    ['👵', 'Dona Rosa', 'mãe, olha a nota do filho', [['abre o link do e-mail', ''], ['faz login com a senha enviada', ''], ['vê “Aprovado” em verde', '']], 'ok', '“Achei fácil.” <b>Aceito.</b>']
+  ];
+  const uaP = document.getElementById('uaPers');
+  UA.forEach((u, k) => { const b = document.createElement('button'); b.innerHTML = `<span class="av">${u[0]}</span><span>${u[1]}<small>${u[2]}</small></span>`;
+    b.onclick = e => { pare(e); [...uaP.children].forEach(x => x.classList.toggle('on', x === b));
+      const pal = document.getElementById('uaPalco');
+      pal.innerHTML = `<span class="tag2">✅ SUÍTE DE SISTEMA: 24 DE 24 CASOS PASSARAM</span><p class="fala">${u[0]} ${u[1]} usando o sistema…</p>` + u[3].map(([t, c], n) => `<div class="passo" style="animation-delay:${.4 + n * .55}s;${c ? 'color:var(--acento)' : ''}">${c ? '✗' : '→'} ${t}</div>`).join('') + `<div class="ver" style="animation-delay:${.6 + u[3].length * .55}s;color:${u[4] === 'ok' ? 'var(--ok)' : 'var(--acento)'}">${u[4] === 'ok' ? '👍' : '👎'} ${u[5]}</div>`;
+      setTimeout(() => b.classList.add(u[4]), (.6 + u[3].length * .55) * 1000); };
+    uaP.append(b); });
+
+  /* ambientes */
+  const AMB = [
+    ['💻', 'Desenvolvimento', 'a máquina do dev', 'Unitário', 'O dev roda os testes unitários a cada mudança, com dublês no lugar do banco e das APIs. Pode quebrar à vontade: só afeta ele.'],
+    ['🧪', 'Teste (QA)', 'servidor da equipe de teste', 'Integração e sistema', 'Os módulos ficam juntos, com banco de teste. Aqui roda a suíte do DEV CODE inteira. Dados inventados, nunca de alunos reais.'],
+    ['🏁', 'Homologação', 'cópia fiel da produção', 'Sistema e aceitação', 'O mais parecido possível com a produção. O cliente e os usuários fazem o teste de aceitação aqui e dão o “aceite”.'],
+    ['🌍', 'Produção', 'onde os usuários estão', 'Monitorar (e beta)', 'O sistema de verdade, com dados reais. Não é lugar de testar! Aqui só acompanhamos erros e, às vezes, liberamos um beta para poucos usuários.']
+  ];
+  const tr = document.getElementById('ambTrilho');
+  AMB.forEach((a, k) => { const d = document.createElement('div'); d.className = 'amb'; d.innerHTML = `<b>${a[0]}</b><h3>${a[1]}</h3><p>${a[2]}</p>`;
+    d.onclick = e => { pare(e); [...tr.children].forEach(x => x.classList.toggle('on', x === d));
+      document.getElementById('ambDet').innerHTML = `<h3>${a[0]} ${a[1]} · nível: ${a[3]}</h3>${a[4]}`; };
+    tr.append(d); });
+
   Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
 </script>
 </body>
