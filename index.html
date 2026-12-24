@@ -7,12 +7,13 @@
 <title>Aula 03 — Teste de Software: integração, sistema e aceitação</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
 <link rel="stylesheet" href="deck/devcode.css">
+<link rel="stylesheet" href="deck/anima.css">
+<link rel="stylesheet" href="deck/desenhos.css">
 <style>
   :root { --acento:#D7141D; --acento2:#0A8A94; }
   .slide > p, .slide > h1, .slide > figure { margin:0; }
   .slide > .card { position:absolute; }
   .img-fallback { background: linear-gradient(135deg, #f7f7f3, #e4e4dc); }
-  @keyframes treme { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   @keyframes pulsa { 50%{ transform:scale(1.03) } }
   .confete { position:fixed; width:12px; height:18px; top:-20px; z-index:9999; pointer-events:none; animation:cai 1.6s linear forwards; }
   @keyframes cai { to { transform:translateY(110vh) rotate(720deg); } }
@@ -47,98 +48,30 @@
   .quizbox .nav button.on { visibility:visible; }
 
   /* sonda */
-  #sonda .foto { left:900px; top:260px; width:604px; height:530px; }
-  #sonda .data { left:96px; top:262px; font:700 22px/1 var(--mono); letter-spacing:.2em; color:var(--acento); }
-  #sonda .tt { left:96px; top:300px; width:760px; font:600 34px/1.2 var(--txt); }
-  #sonda .tt em { font-style:normal; color:var(--acento); }
-  #sonda .duas { left:96px; top:420px; width:760px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  #sonda .duas .card { padding:22px 24px; gap:8px; }
-  #sonda .duas .card h3 { font-size:30px; }
-  #sonda .duas .card .u { font:400 46px/1 var(--tit); color:var(--acento2); }
-  #sonda .duas .card.b .u { color:var(--acento); }
-  #sonda .moral { left:96px; top:690px; width:760px; font:600 26px/1.35 var(--txt); }
 
   /* impacto */
   .impacto .mega { left:96px; top:240px; font-size:116px; line-height:1; width:1400px; }
   .impacto .sub { left:100px; top:640px; width:1200px; font:500 32px/1.35 var(--txt); color:var(--tinta2); }
 
   /* niveis */
-  #niveis .grade4 { left:96px; top:270px; width:1408px; gap:20px; }
-  #niveis .card { padding:26px; }
-  #niveis .card > b { font:400 64px/1 var(--tit); color:var(--acento); }
-  #niveis .card h3 { font-size:34px; }
-  #niveis .card.feito { opacity:.55; }
-  #niveis .card.feito > b { color:var(--cinza); }
-  #niveis .card .tag { font:700 16px/1 var(--mono); letter-spacing:.15em; color:var(--acento2); }
-  #niveis .seta { left:96px; top:700px; width:1380px; font:600 26px/1.35 var(--txt); color:var(--tinta2); }
 
   /* integracao def */
-  #integracao .foto { left:900px; top:260px; width:604px; height:530px; }
-  #integracao .def { left:96px; top:270px; width:760px; font:600 38px/1.25 var(--txt); }
-  #integracao .def em { font-style:normal; color:var(--acento); }
-  #integracao .tipos { left:96px; top:440px; width:760px; display:flex; flex-direction:column; gap:16px; }
-  #integracao .tipos .card { padding:22px 26px; gap:8px; }
-  #integracao .tipos .card h3 { font-size:30px; }
 
   /* estrategias */
-  #estrategias > svg { left:96px; top:260px; width:800px; height:470px; }
-  #estrategias svg .no rect { fill:var(--branco); stroke:var(--tinta); stroke-width:3; transition:.35s; }
-  #estrategias svg .no text { font:400 34px var(--tit); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; }
-  #estrategias svg .no.on rect { fill:var(--acento2); stroke:var(--acento2); }
-  #estrategias svg .no.on text { fill:#fff; }
-  #estrategias svg .no.dub rect { stroke-dasharray:8 6; stroke:var(--acento); fill:#fdeaea; }
-  #estrategias svg line { stroke:var(--linha); stroke-width:4; transition:.35s; }
-  #estrategias svg line.on { stroke:var(--acento2); }
-  #estrategias .botoes { left:940px; top:262px; width:564px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  #estrategias .botoes button { font:400 30px/1 var(--tit); padding:20px; border-radius:14px; border:3px solid var(--tinta); background:var(--branco); cursor:pointer; transition:.2s var(--ease); }
-  #estrategias .botoes button:hover, #estrategias .botoes button.at { background:var(--tinta); color:#fff; }
-  #estrategias .exp { left:940px; top:440px; width:564px; font:500 24px/1.4 var(--txt); color:var(--tinta2); min-height:200px; }
-  #estrategias .exp b { color:var(--tinta); }
-  #estrategias .legenda { left:96px; top:750px; font:600 20px/1 var(--mono); color:var(--cinza); }
 
   /* stub driver */
-  #stubdriver .grade2 { left:96px; top:270px; width:1408px; }
-  #stubdriver .card h3 { font-size:42px; }
-  #stubdriver .card .q { font:700 26px/1.3 var(--txt); color:var(--acento); }
-  #stubdriver .card .code { position:static; font-size:19px; padding:16px 20px; box-shadow:none; border-left-width:4px; }
 
   /* codigo integracao */
-  #codint .code { left:96px; top:260px; width:900px; font-size:19px; line-height:1.5; }
-  #codint .lado { left:1090px; top:252px; width:346px; }
-  #codint .lado2 { left:1090px; top:525px; width:346px; }
-  #codint .lado, #codint .lado2 { padding:24px 28px; gap:10px; }
-  #codint .lado h3, #codint .lado2 h3 { font-size:34px; }
 
   /* sistema */
-  #sistema .foto { left:900px; top:260px; width:604px; height:530px; }
-  #sistema .def { left:96px; top:270px; width:760px; font:600 38px/1.25 var(--txt); }
-  #sistema .def em { font-style:normal; color:var(--acento); }
-  #sistema .lista { left:96px; top:420px; width:760px; }
-  #sistema .lista li { font-size:25px; padding:13px 0 13px 34px; }
 
   /* e2e */
-  #e2e .code { left:96px; top:260px; width:900px; font-size:20px; line-height:1.5; }
-  #e2e .ferr { left:1040px; top:260px; width:396px; display:flex; flex-direction:column; gap:14px; }
-  #e2e .ferr .card { padding:18px 24px; gap:6px; }
-  #e2e .ferr .card h3 { font-size:30px; }
 
   /* sorvete */
-  #sorvete > svg { left:96px; top:255px; width:1000px; height:520px; }
-  #sorvete .lado { left:1100px; top:270px; width:336px; }
-  #sorvete > svg text { font:400 30px var(--tit); text-anchor:middle; dominant-baseline:middle; fill:#fff; }
 
   /* aceitacao */
-  #aceitacao .foto { left:96px; top:260px; width:560px; height:530px; }
-  #aceitacao .tipos { left:710px; top:260px; width:794px; display:flex; flex-direction:column; gap:12px; }
-  #aceitacao .tipo { display:grid; grid-template-columns:230px 1fr; gap:18px; align-items:center; padding:14px 22px; border-radius:14px; background:var(--branco); border:2px solid var(--linha); }
-  #aceitacao .tipo h3 { margin:0; font:400 30px/1 var(--tit); text-transform:uppercase; color:var(--acento2); }
-  #aceitacao .tipo p { margin:0; font:500 21px/1.35 var(--txt); color:var(--tinta2); }
 
   /* alfa beta */
-  #alfabeta .grade2 { left:96px; top:270px; width:1408px; }
-  #alfabeta .card > b { font:400 120px/1 var(--tit); color:var(--acento); }
-  #alfabeta .card h3 { font-size:42px; }
-  #alfabeta .rodape { left:96px; top:700px; width:1380px; font:500 26px/1.4 var(--txt); }
 
   /* gherkin */
   #gherkin .montado { left:96px; top:255px; width:860px; min-height:430px; background:#0E1113; color:#E8EAE3; font:500 23px/1.55 var(--mono); padding:26px 30px; border-left:6px solid var(--acento); box-shadow:var(--sombra); white-space:pre-wrap; }
@@ -173,15 +106,7 @@
   #pratica .lista li { font-size:25px; padding:13px 0 13px 34px; }
   #pratica .code { left:900px; top:270px; width:604px; font-size:20px; line-height:1.5; }
 
-  #stubdriver .ex2 { font:600 22px/1.35 var(--txt); color:var(--acento2); background:#f3f3ee; padding:12px 14px; border-radius:10px; }
   .dcbox { position:absolute; }
-  #codint .dcbox { left:96px; top:252px; width:960px; height:545px; }
-  #codint .dc .dc-row { padding:1px 4px; } #codint .dc .dc-row > span { min-height:26px; padding:3px 6px; }
-  #codint .dc .dc-main { gap:3px; } #codint .lado, #codint .lado2 { padding:22px 24px; gap:8px; } #codint .lado h3, #codint .lado2 h3 { font-size:30px; }
-  #codint .lado, #codint .lado2 { left:1090px; width:346px; }
-  #e2e .dcbox { left:96px; top:252px; width:900px; height:520px; }
-  #e2e .ferr { left:1040px; top:262px; width:396px; }
-  #e2e .ferr .btn2 { font:700 21px/1 var(--txt); padding:16px; border-radius:12px; border:3px solid var(--acento2); background:var(--acento2); color:#fff; cursor:pointer; }
   #gk2dc .gk { left:96px; top:258px; width:560px; background:#0E1113; color:#E8EAE3; font:500 22px/1.6 var(--mono); padding:24px 28px; border-left:6px solid var(--acento); box-shadow:var(--sombra); white-space:pre-wrap; }
   #gk2dc .gk .kw { color:#FF7A90; } #gk2dc .gk .l { display:block; border-radius:6px; padding:0 6px; transition:.3s; }
   #gk2dc .gk .l.luz { background:rgba(10,138,148,.4); }
@@ -198,19 +123,6 @@
   .msgx { position:absolute; margin:0; font:600 23px/1.4 var(--txt); color:var(--tinta2); }
 
   /* sonda simulada */
-  #sondasim .mod { position:absolute; top:262px; width:430px; padding:20px 24px; display:flex; flex-direction:column; gap:10px; }
-  #sondasim .mA { left:96px; } #sondasim .mB { left:1074px; }
-  #sondasim .mod h3 { margin:0; font:700 25px/1.2 var(--txt); }
-  #sondasim .mod p { margin:0; font:500 18px/1.4 var(--txt); color:var(--tinta2); }
-  #sondasim .ut { font:700 17px/1 var(--mono); padding:10px 12px; border-radius:10px; background:#e6f6ec; color:var(--ok); }
-  #sondasim .meio { position:absolute; left:550px; top:262px; width:500px; height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
-  #sondasim .pacote { font:700 30px/1 var(--mono); padding:16px 22px; border-radius:12px; background:var(--tinta); color:#fff; transition:transform 1.2s var(--ease); }
-  #sondasim .seta2 { font:700 18px/1.3 var(--txt); color:var(--cinza); text-align:center; }
-  #sondasim .orb { position:absolute; left:550px; top:520px; width:500px; height:170px; }
-  #sondasim .ctl { position:absolute; left:96px; top:560px; width:430px; display:flex; flex-direction:column; gap:10px; }
-  #sondasim .ctl label { font:600 19px/1.3 var(--txt); display:flex; gap:8px; align-items:center; cursor:pointer; }
-  #sondasim .res { position:absolute; left:1074px; top:560px; width:430px; font:600 21px/1.4 var(--txt); }
-  #sondasim .msgx { left:96px; top:720px; width:1408px; }
 
   /* big bang x incremental */
   #bbsim .lado2 { position:absolute; top:262px; width:690px; padding:20px 24px; display:flex; flex-direction:column; gap:12px; }
@@ -224,47 +136,47 @@
   #bbsim .msgx { left:96px; top:690px; width:1408px; }
 
   /* contrato entre módulos */
-  #contrato .mod { position:absolute; top:262px; width:520px; padding:20px 24px; display:flex; flex-direction:column; gap:10px; }
-  #contrato .mA { left:96px; } #contrato .mB { left:984px; }
-  #contrato .mod h3 { margin:0; font:700 24px/1.2 var(--txt); }
-  #contrato .opc { display:flex; gap:8px; flex-wrap:wrap; }
-  #contrato .opc button { font:600 17px/1.2 var(--mono); padding:9px 12px; border-radius:10px; border:2px solid var(--linha); background:#fff; cursor:pointer; }
-  #contrato .opc button.on { border-color:var(--tinta); background:var(--tinta); color:#fff; }
-  #contrato .ut { font:700 16px/1 var(--mono); padding:9px 12px; border-radius:10px; background:#e6f6ec; color:var(--ok); }
-  #contrato .fio { position:absolute; left:640px; top:262px; width:320px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
-  #contrato .fio .dado { font:700 26px/1.2 var(--mono); padding:14px 18px; border-radius:12px; background:#14171c; color:#9be28f; min-width:220px; }
-  #contrato .res { position:absolute; left:96px; top:580px; width:1408px; font:600 23px/1.4 var(--txt); min-height:70px; }
-  #contrato .msgx { left:96px; top:690px; width:1408px; font-size:21px; color:var(--cinza); }
 
   /* aceite: personas */
-  #uatsim .pers { position:absolute; left:96px; top:262px; width:420px; display:flex; flex-direction:column; gap:12px; }
-  #uatsim .pers button { text-align:left; display:flex; gap:14px; align-items:center; padding:14px 16px; border-radius:14px; border:2px solid var(--linha); background:#fff; cursor:pointer; font:700 21px/1.2 var(--txt); transition:.2s; }
-  #uatsim .pers button small { display:block; font:500 16px/1.3 var(--txt); color:var(--cinza); }
-  #uatsim .pers button .av { font-size:40px; }
-  #uatsim .pers button.on { border-color:var(--tinta); box-shadow:0 6px 0 var(--tinta); }
-  #uatsim .pers button.ok { background:#e6f6ec; } #uatsim .pers button.nok { background:#fdeaea; }
-  #uatsim .palco { position:absolute; left:560px; top:262px; width:944px; min-height:400px; padding:22px 26px; display:flex; flex-direction:column; gap:12px; }
-  #uatsim .palco .tag2 { font:700 15px/1 var(--mono); letter-spacing:.1em; color:var(--ok); }
-  #uatsim .palco .fala { font:600 24px/1.4 var(--txt); }
-  #uatsim .palco .passo { font:500 19px/1.4 var(--mono); color:var(--tinta2); opacity:0; animation:aparece .3s forwards; }
-  #uatsim .palco .ver { font:700 24px/1.3 var(--txt); opacity:0; animation:aparece .3s forwards; }
   @keyframes aparece { to { opacity:1; } }
-  #uatsim .msgx { left:96px; top:700px; width:1408px; }
 
   /* ambientes */
-  #ambientes .trilho { position:absolute; left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
-  #ambientes .amb { padding:22px; border-radius:16px; border:2px solid var(--linha); background:#fff; cursor:pointer; transition:.25s var(--ease); position:relative; }
-  #ambientes .amb:hover { transform:translateY(-4px); }
-  #ambientes .amb.on { border-color:var(--tinta); box-shadow:0 8px 0 var(--tinta); }
-  #ambientes .amb b { display:block; font:400 44px/1 var(--tit); color:var(--acento); }
-  #ambientes .amb h3 { margin:8px 0 4px; font:700 24px/1.2 var(--txt); }
-  #ambientes .amb p { margin:0; font:500 17px/1.35 var(--txt); color:var(--cinza); }
-  #ambientes .amb:not(:last-child)::after { content:"→"; position:absolute; right:-17px; top:40%; font:700 28px/1 var(--txt); color:var(--acento); }
-  #ambientes .det { position:absolute; left:96px; top:520px; width:1408px; padding:22px 26px; font:500 22px/1.45 var(--txt); min-height:170px; }
-  #ambientes .det h3 { margin:0 0 8px; font:700 26px/1.2 var(--txt); }
 
   #fim h1 { left:96px; top:240px; width:1300px; font-size:130px; }
   #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
+  /* ===== cenas animadas (dez/2026) ===== */
+  .palco2 .pal2 { position:absolute; left:0; right:0; top:14px; height:calc(100% - 96px); } .slide .palco2 .palco2 { position:relative; }
+  #capa .veu { background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.94) 50%, rgba(240,240,236,.72) 100%); }
+  #pecasC button { position:absolute; width:320px; height:124px; border:0; background:none; padding:0; cursor:pointer; transition:left .8s var(--mola), top .8s var(--mola), rotate .8s; animation:flutua 3s ease-in-out infinite; } #pecasC button.on { animation:none; } #pecasC { left:0; top:0; }
+  #sonda .espaco { left:700px; top:262px; width:804px; height:540px; } .espaco { background:#14171c; } .espaco .leg { color:#fff; } #sonda .duas { left:96px; top:262px; width:570px; display:flex; flex-direction:column; gap:16px; } #sonda .duas .card { padding:20px 24px; gap:6px; } #sonda .duas .u { font:400 44px/1 var(--tit); color:#0A8A94; } #sonda .duas .b .u { color:#C26A00; } #sonda .duas h3 { font-size:29px; } #sonda .duas p { font-size:23px; } #sonda .c { border-left:10px solid var(--acento); }
+  #sondasim .rota { left:96px; top:255px; width:1408px; height:360px; background:#14171c; } #sondasim .rota .pal2 { top:0; height:100%; } #sondasim .rota .leg { display:none; }
+  .acoes { display:flex; gap:14px; } #sondasim .acoes { left:96px; top:636px; } #sondasim #soRes { left:96px; top:712px; width:1408px; } #sondasim .msgx { left:96px; top:772px; width:1408px; font-size:21px; }
+  .impacto .mega { top:105px !important; } #impacto1 .sub { top:400px; } .encaixe { position:absolute; left:96px; top:500px; width:1100px; height:290px; } .pA { animation:encA 4s infinite; } .pB { animation:encB 4s infinite; } @keyframes encA { 0%,15% { transform:none; } 40% { transform:translateX(80px); } 44%,52% { transform:translateX(56px); } 48% { transform:translateX(76px); } 80%,100% { transform:none; } } @keyframes encB { 0%,15% { transform:none; } 40% { transform:translateX(-80px); } 44%,52% { transform:translateX(-56px) rotate(2deg); } 48% { transform:translateX(-76px); } 80%,100% { transform:none; } }
+  #niveis .grade4 { left:96px; top:270px; width:1408px; gap:20px; } #niveis .card { padding:22px; gap:10px; } #niveis h3 { font-size:36px; } #niveis .card p { font-size:23px; } #niveis .tag { font:700 16px/1 var(--mono); letter-spacing:.15em; color:#0A8A94; } #niveis .falaG { left:96px; top:715px; width:1408px; }
+  #integracao .def, #sistema .def { left:96px; top:262px; width:700px; font:600 40px/1.2 var(--txt); } .def em { font-style:normal; color:var(--acento); } .palco2.dir { left:840px; top:262px; width:664px; height:540px; } #integracao .tipos { left:96px; top:400px; width:700px; display:flex; flex-direction:column; gap:18px; } #integracao .card { padding:24px 28px; gap:8px; } #integracao h3 { font-size:34px; } #integracao .card p { font-size:25px; }
+  #estrategias .ops4 { left:96px; top:262px; width:470px; display:flex; flex-direction:column; gap:14px; } #estrategias .ops4 button { height:102px; padding:0 24px; border-radius:16px; border:3px solid var(--tinta); background:#fff; text-align:left; font:700 31px/1.2 var(--txt); color:var(--tinta); cursor:pointer; transition:.25s; } #estrategias .ops4 small { display:block; font:600 21px/1.3 var(--mono); opacity:.7; } #estrategias .ops4 .on { background:var(--tinta); color:#fff; translate:12px 0; }
+  #estrategias .torre { left:610px; top:262px; width:894px; height:450px; } #estrategias .torre .pal2 { top:8px; height:362px; } #estrategias .torre .leg { bottom:20px; } #estrategias .falaG { left:96px; top:735px; width:1408px; }
+  .torre .real { opacity:0; transform:translateX(420px); transition:transform .7s var(--mola), opacity .3s; } .torre .real.on { opacity:1; transform:none; } .torre .dub { opacity:0; transition:opacity .3s; } .torre .dub.on { opacity:1; } .torre .liga { stroke:#b9c3c6; transition:stroke .4s; } .torre .liga.on { stroke:#1f9d55; } .torre text.nm { fill:#fff; font:400 42px/1 var(--tit); } .torre text.pq { font:600 23px/1 var(--txt); text-anchor:start; fill:#4a5160; }
+  #bbsim .cadeia span { font-size:19px; padding:16px 9px; } #bbsim .cadeia span.vez { background:#ffc400; color:#111; scale:1.12; } #bbsim .st { font-size:24px; min-height:110px; } #bbsim .msgx { font-size:28px; top:660px; } #bbsim .cadeia i { font-size:14px; } #bbsim .cadeia { gap:4px; flex-wrap:nowrap; }
+  .slide > .dA, .slide > .dB { top:262px; width:692px; height:540px; padding:22px 26px; gap:8px; } .slide > .dA { left:96px; } .slide > .dB { left:812px; } .dA h3, .dB h3 { font-size:42px; } .dA > p, .dB > p { font-size:25px; } .dA .palco2, .dB .palco2 { position:relative; flex:1; }
+  .dcbox.dc.compacto .dc-row { padding:1px 4px; } .dcbox.dc.compacto .dc-row > span { padding:3px 6px; min-height:25px; } .dc.compacto .dc-grid { grid-template-columns:46px 170px 1fr 170px; } .dc.compacto .dc-row > span.n { overflow:visible; }
+  #codint .dcbox, #e2e .dcbox { left:96px; top:255px; width:880px; } #codint .dcbox { height:490px; } #e2e .dcbox { height:440px; } #codint .site, #e2e .site { left:1000px; top:255px; width:504px; } #codint .cp { height:446px; } #e2e .cp { height:396px; } #codint .falaG { left:96px; top:768px; width:1200px; font-size:26px; } #codint .repetir { top:760px; } #e2e .acoes { left:96px; top:715px; } #e2e .falaG { left:96px; top:788px; width:1408px; font-size:26px; }
+  .site input { width:100%; } .site .avs { min-height:28px; font:700 20px/1.3 var(--txt); } .site .avs.m { color:#C8102E; } .site .avs.b { color:#1f7a4a; } .site .al { padding:9px 12px; border:2px solid var(--linha); border-radius:10px; display:flex; justify-content:space-between; align-items:center; }
+  #contrato .fio { left:96px; top:255px; width:1408px; height:300px; } #contrato .fio .pal2 { top:6px; height:288px; } #contrato .leg { display:none; } #contrato .perg { left:96px; top:578px; width:1408px; font:700 34px/1.2 var(--txt); } #contrato .acoes { left:96px; top:635px; } #contrato .btnx { font:700 32px/1 var(--mono); padding:18px 28px; } #contrato small { font:600 20px/1 var(--txt); margin-left:8px; } #contrato .btnx.on { background:var(--tinta); color:#fff; } #contrato .falaG { left:96px; top:742px; width:1408px; }
+  #sistema .def { width:720px; } #sistema .lista { left:96px; top:400px; width:710px; } #sistema .lista li { font-size:27px; padding:16px 0 16px 34px; }
+  #sorvete > svg { position:absolute; left:96px; top:255px; width:1408px; height:480px; } #sorvete > svg text { font:400 40px/1 var(--tit); fill:#fff; } .cam { opacity:0; } .cam.on { opacity:1; animation:camada .6s var(--mola) both; } @keyframes camada { from { transform:translateY(-300px); opacity:0; } } .torta { transform-box:fill-box; transform-origin:50% 100%; } .torta.on { animation:balanca 1.6s ease-in-out infinite; } @keyframes balanca { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(6deg); } } .pingo { opacity:0; } .torta.on .pingo { animation:pinga 1.8s 1s infinite; } .torta.on .p2 { animation-delay:1.9s; } @keyframes pinga { 0% { opacity:1; transform:none; } 100% { opacity:0; transform:translateY(240px); } } #sorvete .falaG { left:96px; top:752px; width:1408px; }
+  .carimbos { left:96px; top:560px; display:flex; gap:26px; } .carimbos div { width:380px; height:170px; background:#fff; border:4px solid var(--tinta); border-radius:18px; padding:24px; font:700 30px/1 var(--txt); position:relative; } .carimbos b { position:absolute; right:22px; bottom:16px; width:92px; height:92px; border-radius:50%; background:#1f9d55; color:#fff; display:grid; place-items:center; font:700 58px/1 var(--txt); } .carimbos .cli { border-color:var(--acento); } .carimbos .cli b { background:var(--acento); } .carimbos .cli b.vis { animation:bate2 1s infinite; } @keyframes bate2 { 50% { scale:1.15; } }
+  .palco2.esq { left:96px; top:262px; width:640px; height:540px; } #aceitacao .tipos { left:770px; top:262px; width:734px; display:flex; flex-direction:column; gap:12px; } #aceitacao .tipo { display:grid; grid-template-columns:220px 1fr; gap:14px; align-items:center; padding:14px 22px; min-height:98px; border-radius:14px; background:#fff; border:3px solid var(--linha); } #aceitacao .tipo h3 { margin:0; font:400 35px/1 var(--tit); text-transform:uppercase; color:#0A8A94; } #aceitacao .tipo p { margin:0; font:600 23px/1.3 var(--txt); } #aceitacao .agora { border-color:var(--acento); }
+  #uatsim .pers { left:96px; top:258px; width:430px; display:flex; flex-direction:column; gap:12px; } #uatsim .pers button { display:flex; gap:16px; align-items:center; text-align:left; height:112px; padding:8px 16px; border-radius:16px; border:3px solid var(--linha); background:#fff; font:700 26px/1.2 var(--txt); cursor:pointer; transition:.25s var(--ease); } #uatsim .pers svg { width:86px; height:92px; flex:none; } #uatsim .pers small { display:block; font:600 19px/1.3 var(--txt); color:var(--tinta2); } #uatsim .pers .on { border-color:var(--tinta); translate:12px 0; } #uatsim .pers .ok { background:#e6f6ec; } #uatsim .pers .nok { background:#fdeaea; } #uatsim .site { left:566px; top:258px; width:560px; } #uatsim .cp { height:430px; } #uatsim .vered { left:1150px; top:258px; width:354px; } #uatsim .vered .falaG { font-size:29px; min-height:210px; } .selo3 { font:400 50px/1 var(--tit); display:inline-block; } .selo3.v, .selo3.x { padding:16px 22px; border:7px solid #1f9d55; color:#1f9d55; border-radius:14px; rotate:-7deg; animation:carimba .4s var(--mola) both; } .selo3.x { border-color:#C8102E; color:#C8102E; } @keyframes carimba { from { scale:3; opacity:0; } } #uatsim .msgx { left:96px; top:770px; width:1408px; font-size:25px; } #uatsim .escuro { background:#14171c; color:#fff; border-radius:16px; padding:22px; height:100%; display:flex; flex-direction:column; gap:14px; font:700 28px/1.3 var(--txt); }
+  #gk2dc .gk { top:255px; } #gk2dc .site { left:96px; top:500px; width:560px; } #gk2dc .cp { height:182px; padding:16px 22px; gap:12px; } #gk2dc .rr { height:auto; } #gk2dc .med { font-size:34px; } #gk2dc .rodape { font-size:26px; top:755px; }
+  #tabela td:first-child { width:300px; } #tabela td .des { width:104px; height:66px; vertical-align:middle; margin-right:14px; } #tabela td { padding:10px 18px; vertical-align:middle; font-size:24px; }
+  #ambientes .trilho { left:96px; top:262px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; } #ambientes .amb { text-align:center; padding:16px; border-radius:16px; border:3px solid var(--linha); background:#fff; cursor:pointer; transition:.25s; } #ambientes .amb.on { border-color:var(--acento); } #ambientes .amb svg { height:150px; } #ambientes .amb h3 { margin:8px 0 2px; font:400 32px/1 var(--tit); text-transform:uppercase; } #ambientes .amb p { margin:0; font:600 20px/1.3 var(--txt); color:var(--tinta2); } .linhaT { left:260px; top:586px; width:1080px; border-top:8px dashed #9aa5a8; } .pct { left:225px; top:546px; width:84px; height:84px; transition:left 1.1s var(--ease); } #ambientes .det { left:96px; top:645px; width:1408px; min-height:150px; padding:20px 26px; font:600 25px/1.4 var(--txt); } #ambientes .det h3 { margin:0 0 6px; font:700 30px/1.2 var(--txt); }
+  #pratica .relogio { left:860px; top:716px; width:644px; } #pratica .dcbox { height:445px !important; }
+  #fim h1 { top:170px !important; width:1400px !important; line-height:1.02; } #fim .prox { top:790px !important; } #fim .desfile { left:-900px; top:560px; width:840px; height:200px; animation:desfile 14s linear infinite; } @keyframes desfile { to { left:1700px; } } .desfile g.an { animation:pulinho .5s infinite alternate; } .desfile g.an:nth-child(2n) { animation-delay:.25s; } @keyframes pulinho { to { transform:translateY(-14px); } }
+  .espaco .pal2 { overflow:hidden; }
+  #capa .mega { line-height:1.08 !important; top:236px !important; } #capa .sub { top:645px !important; } .impacto .mega { line-height:1.2 !important; } #impacto1 .sub { top:425px !important; } #fim .mega { font-size:100px !important; }
+  #gk2dc .gk { width:580px; height:226px; box-sizing:border-box; padding:16px 20px; font-size:19px; line-height:1.95; margin:0; } #gk2dc .gk .l { white-space:pre; } #gk2dc .site { width:580px; top:494px; } #gk2dc .cp { height:204px; gap:10px; padding:14px 22px; } #gk2dc .cp input, #gk2dc .cp .bt { padding-top:8px; padding-bottom:8px; } #gk2dc .dc-grid { grid-template-columns:64px 230px 1fr 150px; }
+  #pratica .dc-grid { grid-template-columns:40px 150px 1fr 110px; } #e2e .cp { gap:11px; padding-top:16px; }
 </style>
 </head>
 <body data-titulo="Teste de Software · Aula 03" data-tema="papel">
@@ -276,8 +188,9 @@
     <div class="veu"></div>
     <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 03</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>INTEGRAÇÃO,</span><span class="en" style="--d:300">SISTEMA E</span><span class="en destaque" style="--d:420">ACEITAÇÃO</span></h1>
-    <p class="sub en" style="--d:600">Quando as peças funcionam sozinhas… mas precisam funcionar juntas.</p>
-    <div class="term en term-cursor" style="--d:800">● Executar suíte · Sistema</div>
+    <p class="sub en" style="--d:600">As peças funcionam sozinhas. E juntas? <b>Clique nelas!</b></p>
+    <div class="term"><span id="capaTerm" data-cena>&gt; junte as peças...</span></div>
+    <div id="pecasC"></div>
   </section>
 
   <!-- 2 REVISAO -->
@@ -293,80 +206,61 @@
 
   <!-- 3 SONDA -->
   <section class="slide" id="sonda" data-nome="Mars Climate Orbiter">
-    <header class="cab"><span class="cod">// caso real</span><h2 class="tit enx">A sonda que se perdeu</h2></header>
-    <div class="data en" style="--d:150">MARS CLIMATE ORBITER · 23/09/1999</div>
-    <p class="tt en" style="--d:250">Cada equipe testou o seu software. <em>Juntos</em>, eles falavam línguas diferentes.</p>
+    <header class="cab"><span class="cod">// caso real · 23/09/1999 · clique</span><h2 class="tit enx">A sonda que se perdeu</h2></header>
+    <div class="palco2 espaco" data-cena></div>
     <div class="duas">
-      <div class="card canto" data-s="1"><span class="u">lbf·s</span><h3>Equipe A</h3><p>Software em solo enviava o impulso em <b>libra-força·segundo</b>.</p></div>
-      <div class="card canto b" data-s="2"><span class="u">N·s</span><h3>Equipe B</h3><p>Software de navegação esperava <b>newton·segundo</b>.</p></div>
+      <div class="card canto" data-s="1"><span class="u">libra-força</span><h3>Equipe da Terra</h3><p>Enviava o impulso em <b>libra-força·segundo</b>.</p></div>
+      <div class="card canto b" data-s="2"><span class="u">newton</span><h3>Equipe da navegação</h3><p>Lia o número como <b>newton·segundo</b>.</p></div>
+      <div class="card canto c" data-s="3"><h3>Ninguém testou os dois juntos</h3><p>Um teste de <b>integração</b> teria mostrado o erro.</p></div>
     </div>
-    <p class="moral" data-s="3">💥 A sonda entrou baixo demais na atmosfera de Marte e foi perdida. Um teste de <b>integração</b> teria pego.</p>
-    <figure class="foto zoom" style="--d:200"><img src="img/sonda.png" alt="" class="img-fallback"><span class="tag">erro de interface</span></figure>
   </section>
 
   <!-- SONDA: SIMULAÇÃO -->
   <section class="slide" id="sondasim" data-nome="Simulação: a sonda">
-    <header class="cab"><span class="cod">// simulação · Mars Climate Orbiter</span><h2 class="tit enx">Teste unitário passa. E a integração?</h2></header>
-    <div class="mod mA painelx en" style="--d:150"><h3>🛰️ Módulo A · solo</h3><p>Calcula o impulso dos motores e envia para a sonda.</p><span class="ut">✅ teste unitário: 100 lbf·s</span></div>
-    <div class="meio en" style="--d:250"><div class="pacote" id="soPac">100</div><div class="seta2" id="soSeta">o número viaja sem unidade →</div></div>
-    <div class="mod mB painelx en" style="--d:350"><h3>🧭 Módulo B · navegação</h3><p>Recebe o impulso e corrige a rota da sonda.</p><span class="ut">✅ teste unitário: 100 N·s</span></div>
-    <svg class="orb en" style="--d:400" viewBox="0 0 500 170"><circle cx="250" cy="230" r="150" fill="#C2552D"/><path id="soAlvo" d="M10 40 Q250 -10 490 40" fill="none" stroke="#1f9d55" stroke-width="3" stroke-dasharray="8 6"/><path id="soRota" d="M10 40 Q250 -10 490 40" fill="none" stroke="#111" stroke-width="4" style="transition:d 1s"/><text x="250" y="160" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">MARTE</text></svg>
-    <div class="ctl en" style="--d:450"><button class="btnx cheio" id="soInt">▶ Rodar teste de integração</button><label><input type="checkbox" id="soConv"> Corrigir a interface: converter lbf·s → N·s (× 4,45)</label></div>
-    <div class="res en" style="--d:500" id="soRes">Cada módulo passou no seu teste. Agora conecte os dois.</div>
-    <p class="msgx" data-s="1">💡 Os dois testes unitários estavam <b>certos para o seu módulo</b>. O defeito estava na <b>interface</b>: ninguém testou o número passando de um para o outro. A rota planejada era a ~226 km de Marte; a sonda passou a ~57 km e se perdeu.</p>
+    <header class="cab"><span class="cod">// simulação · Mars Climate Orbiter</span><h2 class="tit enx">Pilote a sonda</h2></header>
+    <div class="palco2 rota" data-cena></div>
+    <div class="acoes en" style="--d:300"><button class="btnx verm" data-c="0">▶ Enviar só o número</button><button class="btnx verde" data-c="1">▶ Enviar convertendo a unidade</button></div>
+    <p class="falaG" id="soRes" data-cena>A Terra vai enviar o impulso 100 para a sonda. O que acontece?</p>
+    <p class="msgx" data-s="1">Plano: passar a cerca de 226 km de Marte. A sonda passou a cerca de 57 km. O erro estava na <b>conversa</b> entre os programas.</p>
   </section>
 
 
   <!-- 4 IMPACTO -->
   <section class="slide impacto" id="impacto1" data-nome="Peças boas">
     <h1 class="mega"><span class="en">Peças boas</span><br><span class="en destaque" style="--d:200">≠ sistema bom.</span></h1>
-    <p class="sub en" style="--d:500">Unitários garantem cada peça. Hoje vamos testar o que acontece quando elas se encontram — e quando o usuário chega. 🧩</p>
+    <p class="sub en" style="--d:500">Cada peça passou no seu teste. Mas elas não se encaixam!</p>
+    <svg class="encaixe pal2" viewBox="0 0 1000 260"><g class="pA"><path d="M60 40 H360 V100 A32 32 0 0 1 360 164 V224 H60 Z" fill="#0A8A94" stroke="#111214" stroke-width="7" stroke-linejoin="round"/><circle cx="210" cy="132" r="42" fill="#1f9d55" stroke="#fff" stroke-width="6"/><path d="M190 133 l14 15 l27 -31" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pB"><path d="M560 40 H860 V224 H560 V160 H604 V104 H560 Z" fill="#E08A1E" stroke="#111214" stroke-width="7" stroke-linejoin="round"/><circle cx="730" cy="132" r="42" fill="#1f9d55" stroke="#fff" stroke-width="6"/><path d="M710 133 l14 15 l27 -31" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
   </section>
 
   <!-- 5 NIVEIS -->
   <section class="slide" id="niveis" data-nome="Mapa dos níveis">
-    <header class="cab"><span class="cod">// 1.3 · níveis</span><h2 class="tit enx">Onde estamos</h2></header>
+    <header class="cab"><span class="cod">// 1.3 · níveis · clique para subir</span><h2 class="tit enx">Onde estamos</h2></header>
     <div class="grade4">
-      <div class="card canto feito pop" style="--d:100"><b>01</b><span class="tag">AULA 02 ✓</span><h3>Unitário</h3><p>Uma peça isolada.</p></div>
-      <div class="card canto" data-s="1"><b>02</b><span class="tag">HOJE</span><h3>Integração</h3><p>As peças conversam certo?</p></div>
-      <div class="card canto" data-s="2"><b>03</b><span class="tag">HOJE</span><h3>Sistema</h3><p>O sistema inteiro cumpre os requisitos?</p></div>
-      <div class="card canto" data-s="3"><b>04</b><span class="tag">HOJE</span><h3>Aceitação</h3><p>Resolve o problema de quem vai usar?</p></div>
+      <div class="card canto feito" data-s="1"><div class="mn"></div><span class="tag">AULA 02 ✓</span><h3>Unitário</h3><p>Uma peça sozinha.</p></div>
+      <div class="card canto" data-s="2"><div class="mn"></div><span class="tag">HOJE</span><h3>Integração</h3><p>As peças se encaixam?</p></div>
+      <div class="card canto" data-s="3"><div class="mn"></div><span class="tag">HOJE</span><h3>Sistema</h3><p>A casa toda funciona?</p></div>
+      <div class="card canto" data-s="4"><div class="mn"></div><span class="tag">HOJE</span><h3>Aceitação</h3><p>A família gostou da casa?</p></div>
     </div>
-    <p class="seta" data-s="4">⬆️ Cada nível tem um <b>objetivo</b>, um <b>ambiente</b> e um <b>responsável</b> diferente.</p>
+    <p class="falaG" data-s="5">Cada nível faz uma pergunta diferente. E quem responde também muda.</p>
   </section>
 
   <!-- 6 INTEGRACAO -->
   <section class="slide" id="integracao" data-nome="Teste de integração">
-    <header class="cab"><span class="cod">// 1.3.2 · integração</span><h2 class="tit enx">Teste de integração</h2></header>
-    <p class="def en" style="--d:200">Foca nas <em>interfaces</em> e na <em>comunicação</em> entre partes que já foram testadas.</p>
+    <header class="cab"><span class="cod">// 1.3.2 · integração · clique</span><h2 class="tit enx">Teste de integração</h2></header>
+    <p class="def en" style="--d:200">Testa a <em>conversa</em> entre as partes.</p>
     <div class="tipos">
-      <div class="card canto" data-s="1"><h3>Integração de componentes</h3><p>Módulos do mesmo sistema: rota + serviço + banco.</p></div>
-      <div class="card canto" data-s="2"><h3>Integração de sistemas</h3><p>Seu sistema com outros: API de pagamento, Correios, login do Google.</p></div>
+      <div class="card canto" data-s="1"><h3>Dentro do sistema</h3><p>A tela conversa com a regra, e a regra com o banco.</p></div>
+      <div class="card canto" data-s="2"><h3>Com outros sistemas</h3><p>Sua loja conversa com os Correios ou com o banco.</p></div>
     </div>
-    <figure class="foto zoom" style="--d:250"><img src="img/integracao.png" alt="" class="img-fallback"><span class="tag">o problema mora na conexão</span></figure>
+    <div class="palco2 dir" data-cena></div>
   </section>
 
   <!-- 7 ESTRATEGIAS -->
-  <section class="slide" id="estrategias" data-nome="Estratégias de integração">
-    <header class="cab"><span class="cod">// interativo</span><h2 class="tit enx">Em que ordem integrar?</h2></header>
-    <svg viewBox="0 0 800 470" id="arvore">
-      <line x1="400" y1="70" x2="200" y2="230" data-l="AB"/><line x1="400" y1="70" x2="600" y2="230" data-l="AC"/>
-      <line x1="200" y1="230" x2="100" y2="400" data-l="BD"/><line x1="200" y1="230" x2="300" y2="400" data-l="BE"/>
-      <line x1="600" y1="230" x2="500" y2="400" data-l="CF"/><line x1="600" y1="230" x2="700" y2="400" data-l="CG"/>
-      <g class="no" data-n="A"><rect x="320" y="30" width="160" height="80" rx="14"/><text x="400" y="72">TELA</text></g>
-      <g class="no" data-n="B"><rect x="120" y="190" width="160" height="80" rx="14"/><text x="200" y="232">PEDIDO</text></g>
-      <g class="no" data-n="C"><rect x="520" y="190" width="160" height="80" rx="14"/><text x="600" y="232">CLIENTE</text></g>
-      <g class="no" data-n="D"><rect x="30" y="360" width="140" height="80" rx="14"/><text x="100" y="402">ESTOQUE</text></g>
-      <g class="no" data-n="E"><rect x="230" y="360" width="140" height="80" rx="14"/><text x="300" y="402">FRETE</text></g>
-      <g class="no" data-n="F"><rect x="430" y="360" width="140" height="80" rx="14"/><text x="500" y="402">BANCO</text></g>
-      <g class="no" data-n="G"><rect x="630" y="360" width="140" height="80" rx="14"/><text x="700" y="402">E-MAIL</text></g>
-    </svg>
-    <div class="botoes en" style="--d:200">
-      <button data-est="big">Big bang</button><button data-est="top">Top-down</button>
-      <button data-est="bottom">Bottom-up</button><button data-est="sand">Sanduíche</button>
-    </div>
-    <p class="exp" id="expEst">Clique numa estratégia para ver a ordem em que os módulos são integrados.</p>
-    <div class="legenda en" style="--d:400">■ teal = integrado e testado · ┅ vermelho tracejado = substituído por dublê</div>
+  <section class="slide" id="estrategias" data-nome="Qual peça juntar primeiro?">
+    <header class="cab"><span class="cod">// ordem da integração · clique em uma opção</span><h2 class="tit enx">Qual peça juntar primeiro?</h2></header>
+    <div class="ops4 en" style="--d:200"><button data-e="0">Tudo de uma vez<small>big bang</small></button><button data-e="1">De cima para baixo<small>top-down</small></button><button data-e="2">De baixo para cima<small>bottom-up</small></button><button data-e="3">Pelas duas pontas<small>sanduíche</small></button></div>
+    <div class="palco2 torre" data-cena></div>
+    <p class="falaG" data-cena></p>
   </section>
 
   <!-- BIG BANG x INCREMENTAL -->
@@ -381,30 +275,25 @@
   <!-- 8 STUB DRIVER -->
   <section class="slide" id="stubdriver" data-nome="Stub × Driver">
     <header class="cab"><span class="cod">// dublês da integração</span><h2 class="tit enx">Stub × driver</h2></header>
-    <div class="grade2">
-      <div class="card canto enx" style="--d:200"><h3>Stub</h3><p class="q">Finge ser quem é CHAMADO (embaixo)</p><p>Usado no <b>top-down</b>: a tela já existe, o módulo de frete ainda não.</p>
-<p class="ex2">Ex.: um “frete falso” que sempre responde R$ 10.</p></div>
-      <div class="card canto enr" style="--d:350"><h3>Driver</h3><p class="q">Finge ser quem CHAMA (em cima)</p><p>Usado no <b>bottom-up</b>: o módulo de frete existe, a tela ainda não.</p>
-<p class="ex2">Ex.: uma página de teste com só um botão que chama o cálculo de frete.</p></div>
-    </div>
+    <div class="card canto dA enx" style="--d:200"><h3>Stub</h3><p>Finge ser quem <b>responde</b>. Usado no top-down.</p><div class="palco2 sA" data-cena></div></div>
+    <div class="card canto dB enr" style="--d:350"><h3>Driver</h3><p>Finge ser quem <b>pergunta</b>. Usado no bottom-up.</p><div class="palco2 sB" data-cena></div></div>
   </section>
 
   <!-- 9 INTEGRACAO NO DEV CODE -->
   <section class="slide" id="codint" data-nome="Integração no DEV CODE">
     <header class="cab"><span class="cod">// login → cadastro → lista</span><h2 class="tit enx">Integração no DEV CODE</h2></header>
     <div class="dcbox compacto en" style="--d:200" id="dcInt"></div>
-    <div class="lado card canto" data-s="1"><div class="icw" data-ic="repete"></div><h3>O que muda?</h3><p>O caso atravessa <b>3 partes</b>: login, cadastro e lista. Testa se elas conversam.</p></div>
-    <div class="lado2 card canto" data-s="2"><div class="icw" data-ic="alvo"></div><h3>Repare</h3><p>Não tem “Abrir página”: se o caso não começa com ela, o DEV CODE <b>abre a URL base sozinho</b>.</p></div>
+    <div class="janela site en" style="--d:300"><div class="aba"><i></i><i></i><i></i><span class="end">index.html</span></div><div class="cp" data-cena></div></div>
+    <p class="falaG" data-cena>Um caso só atravessa <b>3 partes</b>: login, cadastro e lista.</p>
   </section>
 
   <!-- CONTRATO ENTRE MÓDULOS -->
   <section class="slide" id="contrato" data-nome="Simulação: o combinado entre módulos">
-    <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">O combinado entre os módulos</h2></header>
-    <div class="mod mA painelx en" style="--d:150"><h3>📝 Cadastro de notas</h3><span style="font:600 17px/1.3 var(--txt);color:var(--cinza)">Como o cadastro envia a nota 7,5?</span><div class="opc" id="ctA"><button data-v="7.5" class="on">7.5 (número)</button><button data-v="&quot;7,5&quot;">"7,5" (texto)</button><button data-v="75">75 (×10)</button></div><span class="ut">✅ teste unitário do cadastro passa</span></div>
-    <div class="fio en" style="--d:250"><span style="font:700 15px/1 var(--mono);letter-spacing:.1em;color:var(--cinza)">O QUE VIAJA</span><div class="dado" id="ctDado">7.5</div><button class="btnx cheio" id="ctRodar">▶ Testar a integração</button></div>
-    <div class="mod mB painelx en" style="--d:350"><h3>🧮 Cálculo da média</h3><span style="font:600 17px/1.3 var(--txt);color:var(--cinza)">O que o cálculo espera receber?</span><div class="opc" id="ctB"><button data-v="num" class="on">número de 0 a 10</button><button data-v="dez">número de 0 a 100</button></div><span class="ut">✅ teste unitário da média passa</span></div>
-    <p class="res en" style="--d:400" id="ctRes">Escolha o formato de cada lado e teste a integração. Média esperada da Ana (7,5 · 7,5 · 7,5): <b>7,5 · Aprovado</b>.</p>
-    <p class="msgx en" style="--d:500">O teste de integração confere o <b>combinado</b> (a interface): formato, unidade, ordem dos campos, o que acontece com erro. Cada lado sozinho pode estar perfeito.</p>
+    <header class="cab"><span class="cod">// simulação · Escola Nota10</span><h2 class="tit enx">O combinado entre as partes</h2></header>
+    <div class="palco2 fio" data-cena></div>
+    <p class="perg en" style="--d:200">Como o cadastro vai enviar a nota da Ana?</p>
+    <div class="acoes en" style="--d:300"><button class="btnx" data-k="0">7.5 <small>número</small></button><button class="btnx" data-k="1">"7,5" <small>texto</small></button><button class="btnx" data-k="2">75 <small>sem a vírgula</small></button></div>
+    <p class="falaG" data-cena>Cada parte passou no seu teste. Escolha e veja se elas se entendem.</p>
   </section>
 
 
@@ -422,87 +311,73 @@
 
   <!-- 11 SISTEMA -->
   <section class="slide" id="sistema" data-nome="Teste de sistema">
-    <header class="cab"><span class="cod">// 1.3.3 · sistema</span><h2 class="tit enx">Teste de sistema</h2></header>
-    <p class="def en" style="--d:200">O sistema <em>completo</em>, testado contra os <em>requisitos</em>.</p>
+    <header class="cab"><span class="cod">// 1.3.3 · sistema · clique</span><h2 class="tit enx">Teste de sistema</h2></header>
+    <p class="def en" style="--d:200">O sistema <em>inteiro</em>, comparado com os <em>requisitos</em>.</p>
     <ul class="lista">
-      <li data-s="1">Comportamento <b>funcional e não funcional</b></li>
-      <li data-s="2">Ambiente o mais <b>parecido possível com a produção</b></li>
-      <li data-s="3">Muitas vezes feito por uma <b>equipe de teste independente</b></li>
-      <li data-s="4">Fluxos de ponta a ponta (<b>E2E</b>): do clique ao banco</li>
-      <li data-s="5">Base: requisitos, casos de uso, histórias</li>
+      <li data-s="1">Vai <b>de ponta a ponta</b>: do clique até o banco</li>
+      <li data-s="2">Vê se <b>faz certo</b> e também se é <b>rápido e seguro</b></li>
+      <li data-s="3">Roda em um lugar <b>parecido com o real</b></li>
+      <li data-s="4">Quem testa costuma ser <b>outra equipe</b></li>
     </ul>
-    <figure class="foto zoom" style="--d:250"><img src="img/sistema.png" alt="" class="img-fallback"><span class="tag">tudo ligado</span></figure>
+    <div class="palco2 dir" data-cena></div>
   </section>
 
   <!-- 12 E2E -->
   <section class="slide" id="e2e" data-nome="Suíte de sistema">
     <header class="cab"><span class="cod">// robô no navegador</span><h2 class="tit enx">Teste de sistema no DEV CODE</h2></header>
-    <div class="dcbox en" style="--d:200" id="dcSis"></div>
-    <div class="ferr">
-      <button class="btn2" id="sisRodar">▶ Executar suíte</button>
-      <div class="card canto" data-s="1"><h3>Selenium</h3><p>O padrão do mercado: o <b>Selenium IDE</b> grava e repete, o <b>WebDriver</b> faz o mesmo em código.</p></div>
-      <div class="card canto" data-s="2"><h3>DEV CODE</h3><p>Mesma ideia do Selenium IDE. Por baixo, controla o <b>Edge</b> do computador.</p></div>
-    </div>
+    <div class="dcbox compacto en" style="--d:200" id="dcSis"></div>
+    <div class="janela site en" style="--d:300"><div class="aba"><i></i><i></i><i></i><span class="end">index.html</span></div><div class="cp" data-cena></div></div>
+    <div class="acoes en" style="--d:400"><button class="btnx verde" id="sisRodar">▶ Executar a suíte</button></div>
+    <p class="falaG" data-cena>São 6 casos. O robô testa o sistema todo sozinho.</p>
   </section>
 
   <!-- 13 SORVETE -->
   <section class="slide" id="sorvete" data-nome="Pirâmide × sorvete">
-    <header class="cab"><span class="cod">// anti-padrão</span><h2 class="tit enx">Pirâmide × casquinha de sorvete</h2></header>
-    <svg viewBox="0 0 1000 520">
-      <g class="en" style="--d:200">
-        <polygon points="250,20 400,470 100,470" fill="none"/>
-        <polygon points="250,40 300,190 200,190" fill="#111"/><text x="250" y="150">E2E</text>
-        <polygon points="200,200 300,200 345,330 155,330" fill="#D7141D"/><text x="250" y="268">INTEG.</text>
-        <polygon points="150,340 350,340 395,470 105,470" fill="#0A8A94"/><text x="250" y="408">UNITÁRIOS</text>
-        <text x="250" y="505" style="fill:#1f9d55">✓ SAUDÁVEL</text>
-      </g>
-      <g data-s="1">
-        <polygon points="575,20 925,20 880,150 620,150" fill="#111"/><text x="750" y="88">MANUAL + E2E</text>
-        <polygon points="625,160 875,160 835,280 665,280" fill="#D7141D"/><text x="750" y="222">INTEG.</text>
-        <polygon points="670,290 830,290 790,400 710,400" fill="#0A8A94"/><text x="750" y="346">UNIT.</text>
-        <polygon points="715,410 785,410 750,470" fill="#C26A00"/>
-        <text x="750" y="505" style="fill:#D7141D">✗ LENTO E FRÁGIL</text>
-      </g>
+    <header class="cab"><span class="cod">// anti-padrão · clique</span><h2 class="tit enx">Pirâmide × casquinha</h2></header>
+    <svg class="pal2" viewBox="0 0 1408 500">
+      <g class="cam"><path d="M81 330 H439 L520 460 H0 Z" fill="#0A8A94"/><text x="260" y="410">UNITÁRIOS</text></g>
+      <g class="cam"><path d="M162 200 H358 L432 320 H88 Z" fill="#E08A1E"/><text x="260" y="275">INTEGRAÇÃO</text></g>
+      <g class="cam"><path d="M260 40 L352 190 H168 Z" fill="#C8102E"/><text x="260" y="165">E2E</text></g>
+      <g class="torta"><g class="cam"><path d="M925 460 L865 330 H985 Z" fill="#0A8A94"/></g><g class="cam"><path d="M860 320 H990 L1042 210 H808 Z" fill="#E08A1E"/><text x="925" y="275">INTEGR.</text></g><g class="cam"><path d="M790 200 H1060 Q1110 120 1050 90 Q1010 10 925 40 Q840 10 800 90 Q740 120 790 200 Z" fill="#C8102E"/><text x="925" y="135">E2E</text></g><path class="pingo" d="M820 200 q-10 26 0 32 q10 -6 0 -32 Z" fill="#C8102E"/><path class="pingo p2" d="M1030 200 q-10 26 0 32 q10 -6 0 -32 Z" fill="#C8102E"/></g>
     </svg>
-    <div class="lado card canto" data-s="2"><div class="icw" data-ic="relogio"></div><h3>Por quê?</h3><p>Testes E2E são lentos e quebram por qualquer detalhe da tela. Use poucos, para os fluxos <b>críticos</b>.</p></div>
+    <p class="falaG" data-cena></p>
+    <i data-s="1"></i><i data-s="2"></i>
   </section>
 
   <!-- 14 IMPACTO 2 -->
   <section class="slide impacto" id="impacto2" data-nome="Quem decide?">
     <h1 class="mega"><span class="en">Passou em tudo.</span><br><span class="en destaque" style="--d:200">Quem diz que está pronto?</span></h1>
-    <p class="sub en" style="--d:500">Não é o dev. Não é o testador. É quem vai usar — ou quem está pagando. 🤝</p>
+    <div class="carimbos" data-cena><div>Programador<b class="esc">✓</b></div><div>Testador<b class="esc">✓</b></div><div class="cli">Quem vai usar<b class="esc">?</b></div></div>
   </section>
 
   <!-- 15 ACEITACAO -->
   <section class="slide" id="aceitacao" data-nome="Teste de aceitação">
-    <header class="cab"><span class="cod">// 1.3.4 · aceitação</span><h2 class="tit enx">Teste de aceitação</h2></header>
-    <figure class="foto zoom" style="--d:200"><img src="img/aceitacao.png" alt="" class="img-fallback"><span class="tag">o “aceite” é do cliente</span></figure>
+    <header class="cab"><span class="cod">// 1.3.4 · aceitação · clique</span><h2 class="tit enx">Teste de aceitação</h2></header>
+    <div class="palco2 esq" data-cena></div>
     <div class="tipos">
-      <div class="tipo" data-s="1"><h3>Usuário (UAT)</h3><p>Usuários reais confirmam que o sistema atende ao uso do dia a dia.</p></div>
-      <div class="tipo" data-s="2"><h3>Operacional</h3><p>Equipe de operação: backup, recuperação, instalação, monitoramento.</p></div>
-      <div class="tipo" data-s="3"><h3>Contratual</h3><p>Confere os critérios combinados em contrato.</p></div>
-      <div class="tipo" data-s="4"><h3>Regulatório</h3><p>Leis e normas: LGPD, acessibilidade, normas do setor.</p></div>
-      <div class="tipo" data-s="5"><h3>Alfa e beta</h3><p>Usuários testam antes do lançamento oficial.</p></div>
+      <div class="tipo" data-s="1"><h3>Usuário</h3><p>Quem usa testa no dia a dia. Também se chama UAT.</p></div>
+      <div class="tipo" data-s="2"><h3>Operacional</h3><p>Se cair, dá para recuperar?</p></div>
+      <div class="tipo" data-s="3"><h3>Contratual</h3><p>Entregou tudo o que está no contrato?</p></div>
+      <div class="tipo" data-s="4"><h3>Regulatório</h3><p>Cumpre a lei? Ex.: LGPD e acessibilidade.</p></div>
+      <div class="tipo" data-s="5"><h3>Alfa e beta</h3><p>Algumas pessoas usam antes de lançar.</p></div>
     </div>
   </section>
 
   <!-- ACEITE: PERSONAS -->
   <section class="slide" id="uatsim" data-nome="Simulação: quem dá o aceite?">
-    <header class="cab"><span class="cod">// simulação · teste de aceitação do usuário</span><h2 class="tit enx">E o usuário, aceita?</h2></header>
+    <header class="cab"><span class="cod">// simulação · clique em uma pessoa</span><h2 class="tit enx">E o usuário, aceita?</h2></header>
     <div class="pers en" style="--d:150" id="uaPers"></div>
-    <div class="palco painelx en" style="--d:250" id="uaPalco"><span class="tag2">✅ SUÍTE DE SISTEMA: 24 DE 24 CASOS PASSARAM</span><p class="fala">Clique em uma pessoa para ela usar o Escola Nota10 do jeito dela.</p></div>
-    <p class="msgx" data-s="1">💡 Teste de sistema confere os <b>requisitos escritos</b>. Teste de aceitação confere a <b>necessidade real</b> de quem usa. É a <b>validação</b> da Aula 01: o produto certo?</p>
+    <div class="janela site en" style="--d:250"><div class="aba"><i></i><i></i><i></i>Escola Nota10</div><div class="cp" data-cena><h4>✅ 24 de 24 testes passaram</h4><p>Mas será que as pessoas vão aceitar?</p></div></div>
+    <div class="vered" data-cena><p class="falaG"></p><div class="selo3"></div></div>
+    <p class="msgx" data-s="1">O teste de sistema confere o que foi <b>escrito</b>. O de aceitação confere o que a pessoa <b>precisa</b>.</p>
   </section>
 
 
   <!-- 16 ALFA BETA -->
   <section class="slide" id="alfabeta" data-nome="Alfa × beta">
     <header class="cab"><span class="cod">// antes do lançamento</span><h2 class="tit enx">Alfa × beta</h2></header>
-    <div class="grade2">
-      <div class="card canto enx" style="--d:200"><b>α</b><h3>Teste alfa</h3><p>Usuários ou testadores <b>dentro da empresa</b> (ou no ambiente dela), com a equipe por perto.</p></div>
-      <div class="card canto enr" style="--d:350"><b>β</b><h3>Teste beta</h3><p>Usuários reais <b>no próprio ambiente deles</b>, antes do lançamento oficial. Ex.: versões beta de apps.</p></div>
-    </div>
-    <p class="rodape" data-s="1">📱 Já usou um app “beta” na loja? Você estava fazendo teste de aceitação!</p>
+    <div class="card canto dA enx" style="--d:200"><h3>Alfa</h3><p><b>Dentro da empresa</b>, com a equipe por perto.</p><div class="palco2 sA" data-cena></div></div>
+    <div class="card canto dB enr" style="--d:350"><h3>Beta</h3><p><b>Na casa das pessoas</b>, antes de lançar.</p><div class="palco2 sB" data-cena></div></div>
   </section>
 
   <!-- 17 GHERKIN -->
@@ -518,10 +393,11 @@
 
   <!-- 17b GHERKIN → DEV CODE -->
   <section class="slide" id="gk2dc" data-nome="Do Gherkin ao DEV CODE">
-    <header class="cab"><span class="cod">// critério vira caso</span><h2 class="tit enx">Do Gherkin ao DEV CODE</h2></header>
+    <header class="cab"><span class="cod">// critério vira caso · clique</span><h2 class="tit enx">Do Gherkin ao DEV CODE</h2></header>
 <pre class="gk en" style="--d:200"><span class="l" data-g="0"><span class="kw">Cenário:</span> Aluno aprovado com média exata</span><span class="l" data-g="1">  <span class="kw">Dado</span> que estou na calculadora de média</span><span class="l" data-g="2">  <span class="kw">E</span> informo as notas 6, 6 e 6</span><span class="l" data-g="3">  <span class="kw">Quando</span> clico em Calcular</span><span class="l" data-g="4">  <span class="kw">Então</span> vejo a situação "Aprovado"</span></pre>
+    <div class="janela site en" style="--d:250"><div class="aba"><i></i><i></i><i></i>Escola Nota10</div><div class="cp"></div></div>
     <div class="dcbox en" style="--d:300" id="dcGk"></div>
-    <p class="rodape" data-s="4">✅ <b>Dado</b> → Abrir página/Digitar · <b>Quando</b> → Clicar · <b>Então</b> → Verificar. O nome do cenário vira o nome do caso.</p>
+    <p class="rodape" data-s="4">✅ <b>Dado</b> → Abrir página/Digitar · <b>Quando</b> → Clicar · <b>Então</b> → Verificar.</p>
   </section>
 
   <!-- 18 CLASSIFICA -->
@@ -551,9 +427,10 @@
 
   <!-- AMBIENTES -->
   <section class="slide" id="ambientes" data-nome="Por onde o software passa">
-    <header class="cab"><span class="cod">// ambientes</span><h2 class="tit enx">Por onde o software passa</h2></header>
+    <header class="cab"><span class="cod">// ambientes · clique para levar o pacote</span><h2 class="tit enx">Por onde o software passa</h2></header>
     <div class="trilho en" style="--d:150" id="ambTrilho"></div>
-    <div class="det painelx en" style="--d:300" id="ambDet"><h3>👆 Clique em um ambiente</h3>Cada ambiente é uma cópia do sistema com um objetivo. Os níveis de teste acontecem em lugares diferentes.</div>
+    <div class="linhaT"></div><div class="pct"></div>
+    <div class="det painelx en" style="--d:300" id="ambDet"><h3>Clique em um lugar</h3>O pacote é o programa. Ele passa por 4 lugares até chegar em quem usa.</div>
   </section>
 
 
@@ -586,12 +463,15 @@
   <!-- 22 FIM -->
   <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
     <h1 class="mega"><span class="en">Software pronto é</span><br><span class="en destaque" style="--d:200" data-digita="software aceito por quem usa." data-atraso="600"></span></h1>
+    <div class="desfile"></div>
     <p class="prox en" style="--d:900">Próxima aula → Técnicas: <b>regressão e teste paralelo</b></p>
   </section>
 
 </div>
 <script src="deck/deck.js?v=2"></script>
 <script src="deck/devcode.js"></script>
+<script src="deck/anima.js"></script>
+<script src="deck/desenhos.js"></script>
 <script>
   function confete(n = 60) {
     const cores = ["#D7141D", "#0A8A94", "#1a1a1a", "#C26A00"];
@@ -621,7 +501,7 @@
       }
       const q = qs[i];
       box.innerHTML = `<div class="pergunta">${q.p}</div>
-        <div class="ops">${q.o.map((o, k) => `<button data-k="${k}"><b>${"ABCD"[k]}</b>${o}</button>`).join("")}</div>
+        <div class="ops">${q.o.map((o, k) => `<button style="--i:${k}" data-k="${k}"><b>${"ABCD"[k]}</b>${o}</button>`).join("")}</div>
         <div class="explica"></div>
         <div class="nav"><span>Pergunta ${i + 1} de ${qs.length} · ${pts} ponto(s)</span><button data-prox>Próxima →</button></div>`;
       const bts = box.querySelectorAll(".ops button");
@@ -639,30 +519,6 @@
       box.querySelector("[data-prox]").onclick = () => { i++; render(); };
     }
     render();
-  });
-
-  /* Estratégias de integração */
-  const EST = {
-    big:    { passos: [["A","B","C","D","E","F","G"]], dub: [], txt: "<b>Big bang:</b> junta tudo de uma vez e testa. Simples de organizar, mas quando falha… boa sorte para descobrir onde. Só serve para sistemas pequenos." },
-    top:    { passos: [["A"],["B","C"],["D","E","F","G"]], dub: ["B","C","D","E","F","G"], txt: "<b>Top-down:</b> começa pela TELA e desce. Os módulos de baixo que ainda não existem viram <b>stubs</b>. Vantagem: cedo já dá para ver o fluxo principal." },
-    bottom: { passos: [["D","E","F","G"],["B","C"],["A"]], dub: ["A","B","C"], txt: "<b>Bottom-up:</b> começa pelas peças de base (estoque, frete, banco) e sobe. Quem ainda não existe em cima vira <b>driver</b>. Vantagem: a base fica sólida cedo." },
-    sand:   { passos: [["A","D","E","F","G"],["B","C"]], dub: ["B","C"], txt: "<b>Sanduíche (híbrida):</b> integra o topo e a base em paralelo e se encontra no meio. Usa stubs e drivers. Comum em sistemas grandes." }
-  };
-  const nos = n => document.querySelector(`#arvore .no[data-n="${n}"]`);
-  let timers = [];
-  document.querySelectorAll("#estrategias [data-est]").forEach(b => b.onclick = e => {
-    e.stopPropagation();
-    timers.forEach(clearTimeout); timers = [];
-    document.querySelectorAll("#estrategias [data-est]").forEach(x => x.classList.toggle("at", x === b));
-    const est = EST[b.dataset.est];
-    document.querySelectorAll("#arvore .no").forEach(g => { g.classList.remove("on"); g.classList.toggle("dub", est.dub.includes(g.dataset.n)); });
-    document.querySelectorAll("#arvore line").forEach(l => l.classList.remove("on"));
-    document.getElementById("expEst").innerHTML = est.txt;
-    const feitos = new Set();
-    est.passos.forEach((grupo, k) => timers.push(setTimeout(() => {
-      grupo.forEach(n => { feitos.add(n); const g = nos(n); g.classList.remove("dub"); g.classList.add("on"); });
-      document.querySelectorAll("#arvore line").forEach(l => { const [x, y] = l.dataset.l; if (feitos.has(x) && feitos.has(y)) l.classList.add("on"); });
-    }, 500 + k * 900)));
   });
 
   /* Gherkin */
@@ -683,10 +539,10 @@
         e.stopPropagation();
         if (pos === gkPasso) {
           const [kw, ...resto] = txt.split(" ");
-          gkTela.innerHTML += `    <span class="kw">${kw}</span> ${resto.join(" ")}\n`;
+          const sp = document.createElement("span"); sp.innerHTML = `    <span class="kw">${kw}</span> ${resto.join(" ")}\n`; gkTela.append(sp); Anima.rodar("gherkin", sp);
           b.classList.add("usado"); gkPasso++;
           gkInfo.innerHTML = ["", "✅ Contexto definido. Agora a <b>ação</b>.", "✅ Ação definida. Agora o <b>resultado esperado</b>.", "🏆 <b>Cenário pronto!</b> Isso vira um critério de aceitação — e pode virar teste automático (Cucumber, behave)."][gkPasso];
-          if (gkPasso === 3) { gkTela.innerHTML += `\n<span class="ok">✔ 1 cenário · 3 passos</span>`; confete(80); }
+          if (gkPasso === 3) { setTimeout(() => gkTela.insertAdjacentHTML("beforeend", `\n<span class="ok">✔ 1 cenário · 3 passos</span>`), 1400); confete(80); }
         } else {
           b.classList.remove("erro"); void b.offsetWidth; b.classList.add("erro");
           gkInfo.innerHTML = pos === -1 ? "😅 Essa linha não tem relação com o critério. Cenário bom é focado no comportamento." : "❌ Fora de ordem. Lembre: <b>Dado → Quando → Então</b>.";
@@ -708,7 +564,7 @@
     ["A cliente usa o sistema por uma semana e assina o aceite", "A", "Quem decide é quem vai usar."],
     ["Um robô faz login, cadastra um aluno e gera o boletim", "S", "Fluxo completo de ponta a ponta."],
     ["Verificar se o app recebe certo a resposta da API dos Correios", "I", "Integração de sistemas."],
-    ["Testar a classe Carrinho com o banco substituído por um mock", "U", "Dependência trocada por dublê: isolado."],
+    ["Testar a função total() com o banco trocado por um mock", "U", "Dependência trocada por dublê: isolado."],
     ["A escola confere se o sistema cumpre o que estava no contrato", "A", "Aceitação contratual."],
     ["A equipe de QA testa o sistema todo em homologação contra os requisitos", "S", "Sistema completo contra os requisitos."]
   ];
@@ -736,111 +592,210 @@
     document.getElementById("reqExp").textContent = (ok ? "✅ " : "❌ Era " + NOME[r] + ". ") + why;
     document.getElementById("reqPts").textContent = `${rp}/${REQS.length}`;
     travado = true;
-    setTimeout(() => { travado = false; proxReq(); }, 1700);
+    const r0 = reqTxt.getBoundingClientRect(), q0 = b.getBoundingClientRect(), e0 = r0.width / reqTxt.offsetWidth;
+    reqTxt.animate([{ transform: "none" }, { transform: "none", offset: .75 }, { transform: `translate(${(q0.left + q0.width / 2 - r0.left - r0.width / 2) / e0}px, ${(q0.top - r0.top) / e0}px) scale(.12)`, opacity: 0 }], { duration: 2800, easing: "ease-in" });
+    setTimeout(() => { travado = false; proxReq(); }, 2800);
   });
 
   /* DEV CODE */
   const SITE = "https://lais666.github.io/tsf-site-pratica";
   const INT = [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""], ["Verificar URL", "", "alunos.html"], ["Digitar", "id=nome", "Ana"], ["Digitar", "id=n1", "7"], ["Digitar", "id=n2", "8"], ["Digitar", "id=n3", "9"], ["Clicar", "id=salvar", ""], ["Verificar quantidade", "css=#lista .aluno", "1"]];
-  DC.montar(document.getElementById("dcInt"), { url: SITE + "/v1/", suites: [{ nome: "Integração", casos: ["Cadastro aparece na lista"] }, { nome: "Login", casos: ["Login válido"] }], caso: "Cadastro aparece na lista", etapas: INT });
-  const dcSis = document.getElementById("dcSis");
-  const SIS = ["Login válido", "Login com senha errada", "Cadastrar aluno aprovado", "Cadastro sem nome", "Nota 11 dá erro", "Sair volta ao login"];
-  DC.montar(dcSis, { url: SITE + "/v1/", suites: [{ nome: "Sistema", casos: SIS }], caso: "Login com senha errada", casoSel: 1,
-    etapas: [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "errada"], ["Clicar", "id=entrar", ""], ["Verificar texto", "id=msg-login", "Usuário ou senha inválidos."], ["Verificar URL", "", "index.html"]] });
-  document.getElementById("sisRodar").onclick = e => {
-    e.stopPropagation(); DC.limpar(dcSis);
-    const casos = dcSis.querySelectorAll(".dc-caso");
-    dcSis.querySelector('.dc-btn[data-b="suite"]').classList.add("on");
-    DC.status(dcSis, "Executando suíte Sistema…", "info");
-    casos.forEach((c, i) => setTimeout(() => { casos.forEach(x => x.classList.remove("sel")); c.classList.add("sel", "passou"); }, 300 + i * 450));
-    setTimeout(() => { DC.status(dcSis, `Execução concluída: ${casos.length} casos, todos passaram. Relatório salvo em relatorios/.`, "ok"); confete(50); }, 400 + casos.length * 450);
-  };
   const GKDC = [["Abrir página", "componente-media.html", "", "DADO"], ["Digitar", "id=n1", "6", "DADO"], ["Digitar", "id=n2", "6", "DADO"], ["Digitar", "id=n3", "6", "DADO"], ["Clicar", "id=calcular", "", "QUANDO"], ["Verificar texto", "id=situacao", "Aprovado", "ENTÃO"]];
   const dcGk = document.getElementById("dcGk");
   DC.montar(dcGk, { url: SITE + "/v1/", lateral: false, caso: "Aluno aprovado com média exata", etapas: GKDC });
-  addEventListener("deck:passo", e => {
-    if (e.detail.slide.id !== "gk2dc") return;
-    const p = e.detail.passo, mapa = { 1: [[1, 2], [0, 1, 2, 3]], 2: [[3], [4]], 3: [[4], [5]] };
-    document.querySelectorAll("#gk2dc .gk .l").forEach(l => l.classList.toggle("luz", (mapa[p]?.[0] || []).includes(+l.dataset.g)));
-    DC.luz(dcGk, mapa[p]?.[1] || []);
-  });
   DC.montar(document.getElementById("dcPratica"), { url: SITE + "/v1/", suites: [{ nome: "Integração", casos: ["Cadastro aparece na lista"] }, { nome: "Sistema", casos: ["Login inválido", "Nome vazio", "Nota 11"] }, { nome: "Aceitação", casos: ["Aprovado com média exata"] }], suiteSel: 2, casoSel: 0, caso: "Aprovado com média exata", etapas: GKDC.map(e => e.slice(0, 3)) });
 
   /* ===== revisão 2026-12 ===== */
   const pare = e => e.stopPropagation();
 
-  /* sonda */
-  document.getElementById('soConv').addEventListener('click', pare);
-  document.getElementById('soConv').parentElement.addEventListener('click', pare);
-  document.getElementById('soInt').onclick = e => { pare(e);
-    const conv = document.getElementById('soConv').checked, pac = document.getElementById('soPac'), rota = document.getElementById('soRota'), res = document.getElementById('soRes');
-    pac.textContent = conv ? '445' : '100'; document.getElementById('soSeta').textContent = conv ? '100 lbf·s × 4,45 = 445 N·s →' : 'B lê 100 como N·s (era lbf·s!) →';
-    pac.style.transform = 'translateX(0)'; void pac.offsetWidth; pac.style.transform = 'translateX(150px)';
-    setTimeout(() => { pac.style.transform = '';
-      if (conv) { rota.setAttribute('d', 'M10 40 Q250 -10 490 40'); rota.style.stroke = '#1f9d55'; res.innerHTML = '✅ <b>Integração passou.</b> A correção de rota usa o impulso certo e a sonda fica na órbita planejada.'; confete(40); }
-      else { rota.setAttribute('d', 'M10 40 Q250 150 490 40'); rota.style.stroke = 'var(--acento)'; res.innerHTML = '💥 <b>Falha!</b> B achou que o impulso era 4,45× menor. A rota desceu demais e a sonda entrou na atmosfera.'; }
-    }, 1300); };
-
   /* big bang x incremental */
   const MODS = ['Tela', 'Pedido', 'Cliente', 'Estoque', 'Frete', 'E-mail'], CULP = 4;
   const cad = (id, n, cls) => { document.getElementById(id).innerHTML = MODS.map((m, k) => `<span class="${cls(k)}">${m}</span>`).join('<i>→</i>'); };
-  let bbN = 0, bbT = 0;
-  function bbReset() { bbN = 0; cad('bbA', 0, () => ''); cad('bbB', 0, () => ''); document.getElementById('bbAst').textContent = '6 módulos, todos ligados ao mesmo tempo.'; document.getElementById('bbBst').textContent = 'Adicione um módulo e teste. Repita.'; document.getElementById('bbBbtn').disabled = false; }
-  bbReset();
-  document.getElementById('bbAbtn').onclick = e => { pare(e);
-    cad('bbA', 6, () => 'on'); document.getElementById('bbAst').textContent = 'Testando o sistema todo…';
-    setTimeout(() => { cad('bbA', 6, () => 'sus'); document.getElementById('bbAst').innerHTML = '💥 <b>Falhou.</b> Mas onde? São 6 módulos e 5 conexões suspeitas. Agora é desligar um por um para descobrir.'; }, 900); };
+  let bbN = 0;
+  function bbReset() { bbN = 0; bbVez++; const bt = document.getElementById('bbAbtn'); bt.disabled = false; bt.dataset.fase = ''; bt.textContent = '▶ Integrar tudo e testar'; cad('bbA', 0, () => ''); cad('bbB', 0, () => ''); document.getElementById('bbAst').textContent = '6 módulos, todos ligados ao mesmo tempo.'; document.getElementById('bbBst').textContent = 'Adicione um módulo e teste. Repita.'; document.getElementById('bbBbtn').disabled = false; }
+  let bbVez = 0; const dorme = ms => new Promise(r => setTimeout(r, ms)), bbSt = document.getElementById('bbAst'), bbBt = document.getElementById('bbAbtn');
+  bbBt.onclick = async e => { pare(e); const v = ++bbVez, busca = bbBt.dataset.fase === '1'; bbBt.disabled = true;
+    if (!busca) { bbSt.textContent = 'Ligando tudo…'; for (let i = 0; i < 6; i++) { cad('bbA', 6, k => k === i ? 'vez' : 'on'); await dorme(200); if (v !== bbVez) return; } cad('bbA', 6, () => 'sus'); bbSt.innerHTML = '💥 <b>Falhou.</b> Mas onde? São 6 suspeitos!'; bbBt.textContent = '🔍 Procurar o culpado'; bbBt.dataset.fase = '1'; bbBt.disabled = false; return; }
+    for (let i = 0; i <= CULP; i++) { bbSt.innerHTML = `🔍 Desmontando e testando… busca <b>${i + 1}</b>`; cad('bbA', 6, k => k < i ? 'on' : k === i ? 'vez' : 'sus'); await dorme(900); if (v !== bbVez) return; }
+    cad('bbA', 6, k => k < CULP ? 'on' : k === CULP ? 'culp' : 'sus'); bbSt.innerHTML = `😮‍💨 Era o <b>${MODS[CULP]}</b>. Foi preciso desmontar tudo para achar.`; };
   document.getElementById('bbBbtn').onclick = e => { pare(e); if (bbN >= 6) return; bbN++;
     const st = document.getElementById('bbBst');
     if (bbN - 1 === CULP) { cad('bbB', bbN, k => k < bbN - 1 ? 'on' : k === bbN - 1 ? 'culp' : ''); st.innerHTML = `💥 <b>Falhou ao adicionar ${MODS[CULP]}.</b> Até ${MODS[CULP - 1]} passava: o defeito está na conexão <b>${MODS[CULP - 1]} → ${MODS[CULP]}</b>. Achamos!`; document.getElementById('bbBbtn').disabled = true; confete(40); }
     else { cad('bbB', bbN, k => k < bbN ? 'on' : ''); st.innerHTML = `✅ ${MODS.slice(0, bbN).join(' + ')}: passou.`; } };
+  bbReset();
   document.getElementById('bbZ').onclick = e => { pare(e); bbReset(); };
 
-  /* contrato */
-  let ctA = '7.5', ctB = 'num';
-  ['ctA', 'ctB'].forEach(id => document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = e => { pare(e);
-    document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b));
-    if (id === 'ctA') { ctA = b.dataset.v; document.getElementById('ctDado').textContent = ctA; } else ctB = b.dataset.v; }));
-  document.getElementById('ctRodar').onclick = e => { pare(e);
-    const r = document.getElementById('ctRes');
-    const casos = {
-      '7.5|num': ['ok', '✅ Média 7,5 · Aprovado. Os dois lados combinaram: número de 0 a 10.'],
-      '7.5|dez': ['nok', '❌ Média 0,75 · Reprovado. O cálculo achou que a nota era de 0 a 100. Erro de <b>escala</b>, como na sonda.'],
-      '"7,5"|num': ['nok', '❌ Média NaN (não é número). O cálculo recebeu o <b>texto</b> "7,5" com vírgula e não sabe somar texto.'],
-      '"7,5"|dez': ['nok', '❌ Média NaN. Texto com vírgula e escala diferente: dois defeitos de interface ao mesmo tempo.'],
-      '75|num': ['nok', '❌ Média 75 · Aprovado?! O cálculo esperava 0 a 10 e não validou. Ninguém percebe… até o boletim sair.'],
-      '75|dez': ['ok', '✅ Média 7,5 · Aprovado. Escala diferente do “normal”, mas os dois lados combinaram a mesma.']
-    }[ctA + '|' + ctB];
-    r.innerHTML = casos[1]; r.style.color = casos[0] === 'ok' ? 'var(--ok)' : 'var(--acento)'; if (casos[0] === 'ok') confete(30); };
+  /* ===== cenas animadas (dez/2026) ===== */
+  (() => {
+  const { virg, svg, bloco, TE, LA, VE, casa, pessoa, NIV, TI, boneco, REAL, g, papel, maq, visto, xis, caderno, SITE_M, calcula, VD, VM, laco, rodaDC } = D;
+  const $id = id => document.getElementById(id), CZ = "#cfd5d8";
+  const chao = (y = 430, l = 616) => `<path d="M24 ${y} H${l}" stroke="#9aa5a8" stroke-width="5" stroke-linecap="round"/>`;
+  const gente = (x, y, cor, cl = "") => g(cl, x, y, `<g transform="translate(0 -166)">${pessoa(0, 50, 24, cor)}<circle cx="-8" cy="48" r="3" fill="${TI}"/><circle cx="8" cy="48" r="3" fill="${TI}"/></g>`);
+  const bug = `<path d="M-26 -14 L-40 -22 M-28 0 H-44 M-26 14 L-40 22 M26 -14 L40 -22 M28 0 H44 M26 14 L40 22" stroke="${TI}" stroke-width="5" stroke-linecap="round"/><ellipse rx="27" ry="31" fill="#C8102E" stroke="${TI}" stroke-width="4"/><path d="M0 -30 V30" stroke="${TI}" stroke-width="4"/><circle cy="-30" r="12" fill="${TI}"/>`;
+  const VB = "0 0 640 440";
 
-  /* aceite: personas */
+  /* capa: juntar as peças */
+  (() => { const P = [[[200, ...TE], 1000, 190, -9, 640], [[160, ...LA], 1200, 420, 8, 540], [[160, ...VE], 960, 640, -5, 440]]; let n = 0;
+    P.forEach(([[l, a, b], x, y, r], k) => { const e = document.createElement("button"); e.setAttribute("aria-label", "peça"); e.style.cssText = `left:${x}px;top:${y}px;rotate:${r}deg;animation-delay:${-k}s`; e.innerHTML = `<svg viewBox="0 0 ${l} 60" width="${l * 2}" height="120">${bloco(0, 13, l, a, b)}</svg>`; $id("pecasC").append(e);
+      e.onclick = ev => { ev.stopPropagation(); if (e.className) return; e.className = "on"; e.style.cssText = `left:${[1040, 1080, 1080][n] - (l > 160 && n ? 40 : 0)}px;top:${[640, 548, 456][n]}px;rotate:0deg;z-index:${n}`; n++; if (n === 3) confete(70); Anima.rodar("capa", ["", "uma peça. falta juntar...", "duas peças. mais uma...", "JUNTAS! Agora é um sistema."][n]); }; });
+    Anima.cena("capa", async (c, t) => { await c.espera(t ? 80 : 900); await c.digita($id("capaTerm"), "> " + (t || "junte as peças..."), 42); }, { repetir: false }); })();
+
+  /* a sonda */
+  const nave = `<path d="M-60 0 H60" stroke="#fff" stroke-width="5"/><rect x="-74" y="-17" width="46" height="34" rx="3" fill="#4d8fd6" stroke="#fff" stroke-width="3"/><rect x="28" y="-17" width="46" height="34" rx="3" fill="#4d8fd6" stroke="#fff" stroke-width="3"/><rect x="-20" y="-22" width="40" height="44" rx="6" fill="#ffd34d" stroke="#fff" stroke-width="3"/><path d="M-14 -30 Q0 -16 14 -30" fill="none" stroke="#fff" stroke-width="5"/>`;
+  const estrelas = (l, a) => Array.from({ length: 40 }, (_, k) => `<circle cx="${k * 97 % l}" cy="${k * 61 % a}" r="${1 + k % 3 * .7}" fill="#fff" opacity="${.3 + k % 4 * .15}"/>`).join("");
+  const boom = `<path d="M0 -60 L16 -24 L54 -34 L32 0 L60 28 L20 24 L0 62 L-20 24 L-60 28 L-32 0 L-54 -34 L-16 -24 Z" fill="#ffc400" stroke="#C8102E" stroke-width="8" stroke-linejoin="round"/>`;
+  const ceu = estrelas(640, 440) + `<circle cx="520" cy="470" r="190" fill="#E08A1E" opacity=".25"/><circle cx="520" cy="470" r="165" fill="#C2552D"/><text x="520" y="400" style="fill:#fff">MARTE</text><circle cx="70" cy="410" r="120" fill="#2f7fc4"/><text x="80" y="385" style="fill:#fff">TERRA</text>`;
+  const sinal = (t, cor) => `<g class="pap s"><rect x="-86" y="-28" width="172" height="56" rx="12" fill="${cor}" stroke="#fff" stroke-width="4"/><text y="9">${t}</text></g>`;
+  const S = ".espaco", NV = (x, y) => `<g class="nv" style="transition:transform 2.2s ease-in;transform:translate(${x}px,${y}px)">${nave}</g>`;
+  Anima.passos("sonda", [
+    laco(S, ceu + NV(120, 180), async (c, k) => { k.diz("1999: uma sonda viaja até Marte."); await c.espera(700); k.q(".nv").style.transform = "translate(400px,150px)"; await c.espera(2400); }, VB),
+    laco(S, ceu + NV(430, 150) + sinal("100", "#7fd0d6"), async (c, k) => { k.diz("A Terra envia: “impulso 100”. Em <b>libra-força</b>."); await k.leva(".s", [[110, 290], [240, 160], [340, 150]], 2200); }, VB),
+    laco(S, ceu + NV(430, 150) + g("selo2 q", 430, 60, `<rect x="-140" y="-32" width="280" height="64" rx="14" fill="#fff"/><text y="9">100 newtons, certo?</text>`), async (c, k) => { k.diz("A navegação lê 100… em <b>newton</b>!"); await c.espera(700); k.poe(".q"); await c.espera(2600); }, VB),
+    laco(S, ceu + NV(330, 110) + g("selo2 b", 500, 310, boom), async (c, k) => { k.diz("O cálculo saiu errado. Ela desceu demais…"); await c.espera(900); k.q(".nv").style.transform = "translate(500px,310px) rotate(70deg)"; await c.espera(2200); k.poe(".b"); k.q(".nv").style.opacity = 0; k.diz("…e se perdeu."); }, VB)]);
+
+  /* pilote a sonda */
+  Anima.cena("sondasim", async (c, conv) => { const s = c.$(".rota"), f = $id("soRes"), ruim = conv === 0, R = ruim ? "M330 130 Q 640 90 800 236" : "M330 130 Q 760 10 1290 130";
+    s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 360">${estrelas(1408, 360)}<circle cx="860" cy="560" r="350" fill="#E08A1E" opacity=".25"/><circle cx="860" cy="560" r="318" fill="#C2552D"/><text x="860" y="310" style="fill:#fff;font-size:30px">MARTE</text><circle cx="60" cy="380" r="170" fill="#2f7fc4"/><text x="86" y="320" style="fill:#fff;font-size:28px">TERRA</text><path d="M330 130 Q 760 10 1290 130" fill="none" stroke="#3ddc84" stroke-width="4" stroke-dasharray="12 10"/><text x="1210" y="60" style="fill:#3ddc84">caminho planejado</text><path class="tr" d="${R}" fill="none"/>${sinal(conv ? "445 N·s" : "100", "#7fd0d6")}<g class="nv" transform="translate(330 130)">${nave}</g>${g("selo2 b", 800, 236, boom)}</svg>`;
+    if (conv === undefined) return; const q = x => s.querySelector(x), p = q(".tr"), n = q(".nv"), T = p.getTotalLength(), e = q(".s");
+    f.innerHTML = conv ? "🧮 Antes de enviar: 100 × 4,45 = <b>445 newtons</b>." : "📡 Enviando 100… sem dizer a unidade."; await c.espera(conv ? 1500 : 700); e.classList.add("on"); e.animate([{ transform: "translate(130px,240px)" }, { transform: "translate(300px,140px)" }], { duration: 1200 / Anima.vel, fill: "forwards" }); await c.espera(1250); e.classList.remove("on");
+    f.textContent = "🛰️ A sonda corrige a rota…"; for (let k = 0; k <= 90; k++) { const a = p.getPointAtLength(T * k / 90), b = p.getPointAtLength(Math.min(T, T * k / 90 + 2)); n.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${k < 90 ? Math.atan2(b.y - a.y, b.x - a.x) * 57.3 : ruim ? 50 : 10})`); await c.espera(24); }
+    if (ruim) { q(".b").classList.add("on"); n.style.opacity = 0; f.innerHTML = "💥 Perdida! A navegação leu 100 newtons. Eram 445."; } else { f.innerHTML = "✅ Rota certa! As duas partes usaram a <b>mesma unidade</b>."; confete(50); } }, { repetir: false });
+  document.querySelectorAll("#sondasim [data-c]").forEach(b => b.onclick = e => { pare(e); Anima.rodar("sondasim", +b.dataset.c); });
+
+  /* níveis */
+  const desenha = (id, L) => Anima.passos(id, Array.from({ length: L.length + 2 }, (_, p) => async c => c.$$(".mn").forEach((m, k) => { if (k === p - 1 || (k < p && !m.firstElementChild)) m.innerHTML = L[k]; if (k >= p) m.innerHTML = ""; })));
+  desenha("niveis", NIV);
+
+  /* integração */
+  const cabo = (a, b, y = 350) => `<path d="M${a} ${y} H${b}" stroke="${TI}" stroke-width="9" stroke-dasharray="4 12" stroke-linecap="round"/>`;
+  Anima.passos("integracao", [
+    laco(".dir", chao() + cabo(224, 416) + maq("cadastro", 130) + maq("média", 510, 430, "m2") + papel("a", "7,5"), async (c, k) => { k.diz("Cada parte já passou no seu teste."); k.lamp(VD); k.lamp(VD, ".m2"); await c.espera(1700); k.lamp(CZ); k.lamp(CZ, ".m2"); k.diz("Agora testamos a <b>conversa</b>."); k.visor("envia 7,5"); await k.leva(".a", [[230, 320], [320, 220], [410, 320]], 1500); k.visor("leu 7,5", ".m2"); k.lamp(VD); k.lamp(VD, ".m2"); }, VB),
+    laco(".dir", chao() + maq("tela", 110) + maq("regra", 320, 430, "m2") + g("bd", 545, 430, REAL.banco) + papel("a", "Ana"), async (c, k) => { k.diz("Tela → regra → banco."); k.visor("salvar"); await k.leva(".a", [[110, 250], [215, 170], [320, 250]], 1200); k.visor("nota ok", ".m2"); await k.leva(".a", [[320, 250], [430, 170], [545, 250]], 1200); k.pula(".bd"); k.lamp(VD); k.lamp(VD, ".m2"); k.diz("A Ana chegou até o banco!"); }, VB),
+    laco(".dir", chao() + `<path d="M330 60 V430" stroke="#C8102E" stroke-width="4" stroke-dasharray="12 10"/><text x="160" y="80">seu sistema</text><text x="500" y="80">outro sistema</text>` + maq("sua loja", 130) + g("sv", 510, 430, REAL.server) + `<text x="510" y="250">Correios</text>` + papel("a", "CEP?") + papel("r", "R$ 22", "#bfe8cd"), async (c, k) => { k.diz("A loja pergunta o frete para os Correios."); await k.leva(".a", [[210, 280], [330, 170], [440, 330]], 1300); k.pula(".sv"); await c.espera(400); await k.leva(".r", [[440, 330], [330, 170], [210, 280]], 1300); k.visor("frete 22"); k.lamp(VD); k.diz("A resposta veio no formato certo?"); }, VB)]);
+
+  /* qual peça juntar primeiro */
+  const PC = [["TELA", "onde a pessoa clica", ...TE], ["PEDIDO", "faz a conta", ...LA], ["BANCO", "guarda tudo", ...VE]], YP = [14, 142, 270];
+  const EO = [
+    [[[[0, 1, 2], [], "Juntou as 3 peças de uma vez e testou…", 1], [[0, 1, 2], [], "Falhou! O erro está em qual peça? Não dá para saber.", 0]], "👍 É rápido de juntar. 👎 Se der erro, é difícil achar onde."],
+    [[[[0], [1], "Começa pela <b>tela</b>. O pedido ainda é um <b>dublê</b>.", 1], [[0, 1], [2], "Entra o <b>pedido</b> de verdade. Agora o dublê é o banco.", 1], [[0, 1, 2], [], "Entra o <b>banco</b>. Não sobrou nenhum dublê!", 1]], "👍 Dá para mostrar a tela logo. 👎 O banco é testado só no fim."],
+    [[[[2], [1], "Começa pelo <b>banco</b>. Um <b>dublê</b> faz o papel do pedido.", 1], [[1, 2], [0], "Entra o <b>pedido</b> de verdade. Agora o dublê é a tela.", 1], [[0, 1, 2], [], "Entra a <b>tela</b>. Não sobrou nenhum dublê!", 1]], "👍 A base fica firme logo. 👎 A tela aparece só no fim."],
+    [[[[0, 2], [1], "Começa pela <b>tela</b> e pelo <b>banco</b>. No meio, um <b>dublê</b>.", 1], [[0, 1, 2], [], "O <b>pedido</b> entra no meio e junta tudo!", 1]], "👍 Duas equipes trabalham ao mesmo tempo. 👎 Precisa de mais organização."]];
+  Anima.cena("estrategias", async (c, n) => { const s = c.$(".torre"), f = c.$(".falaG"), bs = [...document.querySelectorAll("#estrategias [data-e]")]; bs.forEach((b, k) => b.classList.toggle("on", k === n));
+    s.innerHTML = `<svg class="pal2" viewBox="0 0 860 380"><path class="liga l0" d="M400 106 V148" stroke-width="14"/><path class="liga l1" d="M400 234 V276" stroke-width="14"/>${PC.map(([nm, pq, a, b], k) => `<g transform="translate(250 ${YP[k]})"><rect width="300" height="94" rx="14" fill="none" stroke="#9aa5a8" stroke-width="4" stroke-dasharray="10 9"/><g class="dub d${k}"><rect width="300" height="94" rx="14" fill="#fff3c4" stroke="#C26A00" stroke-width="5" stroke-dasharray="12 9"/><g transform="translate(52 92) scale(.46)">${boneco("base")}</g><text x="182" y="58" style="font-size:30px">dublê</text></g><g class="real r${k}"><rect width="300" height="94" rx="14" fill="${a}" stroke="${TI}" stroke-width="5"/><text class="nm" x="150" y="62">${nm}</text></g><text class="pq" x="${-236}" y="56">${pq}</text></g>`).join("")}${visto("v", 670, 189)}${xis("x", 670, 189)}</svg><p class="leg"></p>`;
+    const q = x => s.querySelector(x), diz = t => { const l = q(".leg"); l.innerHTML = t; l.classList.remove("pop"); void l.offsetWidth; l.classList.add("pop"); };
+    if (n === undefined) { [0, 1, 2].forEach(k => q(".r" + k).classList.add("on")); diz("Uma loja tem 3 peças. Cada uma já funciona <b>sozinha</b>."); f.innerHTML = "Agora vamos juntar. Quando falta uma peça, um <b>dublê</b> fica no lugar dela."; return; }
+    f.textContent = "Veja a ordem em que as peças entram…"; await c.espera(500);
+    for (const [real, dub, t, ok] of EO[n][0]) { ["v", "x"].forEach(z => q("." + z).classList.remove("on")); [0, 1].forEach(k => q(".l" + k).classList.remove("on")); diz(t); [0, 1, 2].forEach(k => { q(".r" + k).classList.toggle("on", real.includes(k)); q(".d" + k).classList.toggle("on", dub.includes(k)); }); await c.espera(1400);
+      const tem = [...real, ...dub]; if (ok && !(n === 0)) { [0, 1].forEach(k => q(".l" + k).classList.toggle("on", tem.includes(k) && tem.includes(k + 1))); q(".v").classList.add("on"); } if (!ok) { q(".x").classList.add("on"); [0, 1, 2].forEach(k => q(".r" + k).animate([{ translate: "0 0" }, { translate: "-9px 0" }, { translate: "9px 0" }, { translate: "0 0" }], { duration: 160, iterations: 5 })); } await c.espera(2300); }
+    f.innerHTML = EO[n][1]; }, { repetir: false });
+  document.querySelectorAll("#estrategias [data-e]").forEach(b => b.onclick = e => { pare(e); Anima.rodar("estrategias", +b.dataset.e); });
+
+  /* stub x driver */
+  Anima.cena("stubdriver", async c => { const V = "0 0 640 310"; await Promise.all([
+    laco(".sA", chao(300) + maq("tela_pedido", 130, 300) + g("bo", 500, 300, boneco("stub")) + `<text x="500" y="70">frete falso</text>` + papel("a", "qual o frete?") + papel("r", "R$ 10", "#bfe8cd"), async (c, k) => { k.diz("A tela é de verdade. O frete, não."); await k.leva(".a", [[220, 150], [330, 60], [430, 170]], 1500); k.pula(".bo"); await c.espera(300); await k.leva(".r", [[430, 170], [330, 80], [220, 150]], 1300); k.visor("frete 10"); k.lamp(VD); k.diz("O stub <b>respondeu</b>."); }, V)(c),
+    laco(".sB", chao(300) + g("bo", 130, 300, boneco("base")) + `<text x="130" y="70">tela falsa</text>` + maq("frete", 505, 300) + papel("a", "calcule p/ SP") + papel("r", "R$ 22", "#bfe8cd"), async (c, k) => { k.diz("O frete é de verdade. A tela, não."); k.pula(".bo"); await k.leva(".a", [[200, 170], [310, 60], [410, 150]], 1500); k.visor("calculando"); await c.espera(500); k.visor("R$ 22"); k.lamp(VD); await k.leva(".r", [[410, 150], [310, 80], [200, 170]], 1300); k.diz("O driver <b>perguntou</b> e conferiu."); }, V)(c)]); }, { repetir: false });
+
+  /* páginas do site de mentira */
+  const PL = '<h4>Entrar</h4><input class="us" readonly placeholder="Usuário"><input class="se" readonly placeholder="Senha"><span class="bt ent">Entrar</span><div class="avs"></div>';
+  const PA = (al = []) => `<h4>Alunos</h4><input class="nm" readonly placeholder="Nome do aluno"><div class="tres"><input class="n1" readonly><input class="n2" readonly><input class="n3" readonly></div><span class="bt sal">Salvar</span><div class="avs"></div><div class="lst">${al.map(linha).join("")}</div>`;
+  const linha = ([n, m]) => `<div class="al pop"><b>${n}</b><span class="sit2 ${m >= 6 ? "ap" : "re"}">${virg(m)} · ${m >= 6 ? "Aprovado" : "Reprovado"}</span></div>`;
+  const passosS = (c, id) => { const W = `#${id} .site `, site = c.$(".site .cp"), end = c.$(".end"), av = (t, m) => { const a = site.querySelector(".avs"); a.textContent = t; a.className = "avs " + (m ? "m" : "b"); }, olha = async s => { const e = c.$(s); e.classList.add("foco"); await c.espera(750); e.classList.remove("foco"); };
+    const vaiP = p => { site.innerHTML = p === "alunos" ? PA() : PL; end.textContent = p === "alunos" ? "alunos.html" : "index.html"; };
+    return { W, site, end, av, olha, vaiP, dig: (s, t) => () => c.preenche(W + s, t),
+      entra: ok => async () => { await c.clica(W + ".ent"); if (ok) vaiP("alunos"); else av("Usuário ou senha inválidos.", 1); await c.espera(350); },
+      salva: () => async () => { await c.clica(W + ".sal"); const v = s => site.querySelector(s).value, n = [1, 2, 3].map(k => +v(".n" + k)); if (!v(".nm")) av("Informe o nome do aluno.", 1); else if (n.some(x => x > 10)) av("Nota inválida: use valores de 0 a 10.", 1); else { site.querySelector(".lst").insertAdjacentHTML("beforeend", linha([v(".nm"), (n[0] + n[1] + n[2]) / 3])); av(`Aluno ${v(".nm")} cadastrado.`); } await c.espera(350); },
+      ve: s => () => olha(W + s), veURL: () => olha(`#${id} .end`) }; };
+
+  /* integração no DEV CODE */
+  const iEl = $id("dcInt"), iM = () => DC.montar(iEl, { url: SITE + "/v1/", suites: [{ nome: "Integração", casos: ["Cadastro na lista"] }], caso: "Cadastro aparece na lista", etapas: INT });
+  iM(); c0("codint"); function c0(id) { document.querySelector(`#${id} .site .cp`).innerHTML = PL; }
+  Anima.cena("codint", async c => { iM(); const s = passosS(c, "codint"), f = c.$(".falaG"); s.vaiP("login"); await c.espera(400); const diz = (t, a) => async () => { f.innerHTML = t; await a(); };
+    await rodaDC(c, iEl, [diz("Parte 1: o <b>login</b>.", s.dig(".us", "professor")), s.dig(".se", "nota10"), s.entra(1), s.veURL, diz("Parte 2: o <b>cadastro</b>.", s.dig(".nm", "Ana")), s.dig(".n1", "7"), s.dig(".n2", "8"), s.dig(".n3", "9"), s.salva(), diz("Parte 3: a <b>lista</b>. A Ana chegou lá?", s.ve(".al"))]); f.innerHTML = "✅ As 3 partes conversam certo!"; confete(40); }, { auto: false, rotulo: "▶ Rodar o caso" });
+
+  /* o combinado */
+  const CT = [["7.5", "média 7.5", "✅ Certo! Os dois lados combinaram: número de 0 a 10.", 1], ['"7,5"', "erro!", "❌ Chegou um <b>texto</b>. O Python não divide texto: o programa para com erro.", 0], ["75", "média 75", "❌ Média 75?! O cálculo esperava de 0 a 10. É o mesmo tipo de erro da sonda.", 0]];
+  Anima.cena("contrato", async (c, n) => { const s = c.$(".fio"), f = c.$(".falaG"), t = n === undefined ? "?" : CT[n][0];
+    s.innerHTML = `<svg class="pal2" viewBox="0 0 1408 290"><path d="M40 280 H1368" stroke="#9aa5a8" stroke-width="5"/><path d="M310 190 H1098" stroke="${TI}" stroke-width="40" stroke-linecap="round"/><path d="M310 190 H1098" stroke="#fff" stroke-width="28" stroke-linecap="round" opacity=".85"/><text x="704" y="60" style="font-size:28px">combinado: número de 0 a 10</text>${maq("cadastro", 200, 280)}${maq("média", 1208, 280, "m2")}${papel("a", t, "#ffe28a")}${visto("v", 1208, 60)}${xis("x", 1208, 60)}</svg>`;
+    document.querySelectorAll("#contrato [data-k]").forEach((b, k) => b.classList.toggle("on", k === n)); if (n === undefined) return; const q = x => s.querySelector(x), [, r, msg, ok] = CT[n];
+    f.textContent = "📨 Enviando…"; await c.digita(q(".maq .visor"), t, 90); q(".a").classList.add("on"); q(".a").animate([{ transform: "translate(320px,190px)" }, { transform: "translate(1090px,190px)" }], { duration: 1900 / Anima.vel, easing: "ease-in-out", fill: "forwards" }); await c.espera(1950); q(".a").classList.remove("on");
+    q(".m2 .visor").textContent = "somando…"; await c.espera(800); q(".m2 .visor").textContent = r; q(".m2 .visor").style.fill = ok ? "#9be28f" : VM; q(".m2 .lamp").style.fill = ok ? VD : VM; q(ok ? ".v" : ".x").classList.add("on"); if (!ok) q(".m2").classList.add("ruim2"); else confete(30); f.innerHTML = msg; }, { repetir: false });
+  document.querySelectorAll("#contrato [data-k]").forEach(b => b.onclick = e => { pare(e); Anima.rodar("contrato", +b.dataset.k); });
+
+  /* sistema */
+  Anima.cena("sistema", laco(".dir", chao() + gente(52, 430, "#E08A1E", "pe") + maq("tela", 200) + g("sv", 392, 430, REAL.server) + g("bd", 560, 430, REAL.banco) + papel("a", "salvar") + papel("r", "salvo!", "#bfe8cd") + visto("v", 200, 200), async (c, k) => { k.diz("A pessoa clica em <b>Salvar</b>."); k.pula(".pe"); k.visor("salvar"); await c.espera(700); await k.leva(".a", [[200, 240], [296, 150], [392, 250]], 1100); k.pula(".sv"); k.diz("O pedido passa pelo servidor…"); await k.leva(".a", [[392, 250], [476, 150], [560, 250]], 1100); k.pula(".bd"); k.diz("…chega ao banco e volta."); await c.espera(400); await k.leva(".r", [[560, 250], [380, 90], [200, 240]], 1700); k.visor("salvo!"); k.lamp(VD); k.poe(".v"); k.diz("Funcionou <b>de ponta a ponta</b>."); }, VB), { repetir: false });
+
+  /* suíte de sistema */
+  const LG = [["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""]], CA = (n, a, b, d) => [["Digitar", "id=nome", n], ["Digitar", "id=n1", a], ["Digitar", "id=n2", b], ["Digitar", "id=n3", d], ["Clicar", "id=salvar", ""]];
+  const SU = [["Login válido", "login", [...LG, ["Verificar URL", "", "alunos.html"]], s => [s.dig(".us", "professor"), s.dig(".se", "nota10"), s.entra(1), s.veURL]],
+    ["Login senha errada", "login", [LG[0], ["Digitar", "id=senha", "errada"], LG[2], ["Verificar texto", "id=msg-login", "Usuário ou senha inválidos."]], s => [s.dig(".us", "professor"), s.dig(".se", "errada"), s.entra(0), s.ve(".avs")]],
+    ["Cadastrar aluno", "alunos", [...CA("Ana", "7", "8", "9"), ["Contém texto", "id=lista", "Aprovado"]], s => [s.dig(".nm", "Ana"), s.dig(".n1", "7"), s.dig(".n2", "8"), s.dig(".n3", "9"), s.salva(), s.ve(".al")]],
+    ["Cadastro sem nome", "alunos", [["Digitar", "id=n1", "7"], ["Clicar", "id=salvar", ""], ["Verificar texto", "id=msg", "Informe o nome do aluno."]], s => [s.dig(".n1", "7"), s.salva(), s.ve(".avs")]],
+    ["Nota 11 dá erro", "alunos", [["Digitar", "id=nome", "Beto"], ["Digitar", "id=n1", "11"], ["Clicar", "id=salvar", ""], ["Contém texto", "id=msg", "Nota inválida"]], s => [s.dig(".nm", "Beto"), s.dig(".n1", "11"), s.salva(), s.ve(".avs")]],
+    ["Sair", "alunos", [["Clicar", "id=sair", ""], ["Verificar URL", "", "index.html"]], (s, c) => [async () => { s.site.querySelector("h4").insertAdjacentHTML("afterend", '<span class="bt sair" style="align-self:flex-start">Sair</span>'); await c.clica(s.W + ".sair"); s.vaiP("login"); await c.espera(300); }, s.veURL]]];
+  const sEl = $id("dcSis"), sM = k => { DC.montar(sEl, { url: SITE + "/v1/", suites: [{ nome: "Sistema", casos: SU.map(x => x[0]) }], casoSel: k, caso: SU[k][0], etapas: SU[k][2] }); sEl.querySelectorAll(".dc-caso").forEach((x, i) => x.classList.toggle("passou", i < k)); }; sM(0); c0("e2e");
+  Anima.cena("e2e", async (c, go) => { const f = c.$(".falaG"), s = passosS(c, "e2e"); sM(0); s.vaiP("login"); if (!go) return; for (let k = 0; k < SU.length; k++) { sM(k); s.vaiP(SU[k][1]); f.innerHTML = `🤖 Caso ${k + 1} de 6: <b>${SU[k][0]}</b>`; await c.espera(350); await rodaDC(c, sEl, SU[k][3](s, c)); await c.espera(500); }
+    DC.status(sEl, "Execução concluída: 6 casos, todos passaram. Relatório salvo em relatorios/.", "ok"); f.innerHTML = "✅ 6 de 6! O DEV CODE funciona como o <b>Selenium IDE</b>: grava, repete e confere."; confete(70); }, { repetir: false });
+  $id("sisRodar").onclick = e => { pare(e); Anima.rodar("e2e", 1); };
+
+  /* pirâmide x casquinha */
+  Anima.passos("sorvete", ["Saudável: muitos testes pequenos embaixo, poucos E2E em cima.", "De cabeça para baixo ela balança: quase tudo é lento e quebra fácil.", "Por quê? O teste E2E demora e quebra quando a tela muda. Use <b>poucos</b>, só no que é mais importante."].map((t, p) => async c => { const l = c.$$(".cam"); l.forEach((x, k) => { if (k > 2 && !p) x.classList.remove("on"); }); c.$(".torta").classList.toggle("on", p === 2); c.$(".falaG").innerHTML = t; for (let k = 0; k < (p ? 6 : 3); k++) if (!l[k].classList.contains("on")) { l[k].classList.add("on"); await c.espera(450); } if (p) c.$(".torta").classList.add("on"); }));
+  Anima.cena("impacto2", async c => { await c.espera(900); for (const b of c.$$(".carimbos b")) { c.mostra(b); await c.espera(900); } }, { repetir: false });
+
+  /* aceitação */
+  const ac = (n, h, fn) => async c => { c.$$(".tipo").forEach((t, k) => t.classList.toggle("agora", k === n - 1)); await laco(".esq", h, fn, VB)(c); };
+  Anima.passos("aceitacao", [
+    ac(0, chao() + gente(110, 430, "#0A8A94", "p1") + maq("sistema", 330) + gente(540, 430, "#E08A1E", "p2") + `<g transform="translate(330 120)"><text class="vem" style="font-size:90px;fill:#C8102E">?</text></g>`, async (c, k) => { k.diz("O sistema está pronto. Quem diz <b>“eu aceito”</b>?"); for (const x of [".p1", ".p2", ".p1"]) { k.pula(x); await c.espera(700); } }),
+    ac(1, chao() + gente(150, 430, "#0A8A94", "p1") + maq("boletim", 440) + papel("a", "ver nota") + visto("v", 150, 200), async (c, k) => { k.diz("A professora usa no dia dela."); k.pula(".p1"); await k.leva(".a", [[190, 330], [300, 200], [400, 300]], 1300); k.visor("nota 7,5"); k.lamp(VD); await c.espera(600); k.poe(".v"); k.diz("“Me ajuda de verdade. <b>Aceito!</b>”"); }),
+    ac(2, chao() + g("sv", 200, 430, REAL.server) + g("bd", 480, 430, REAL.banco) + `<text x="480" y="235">cópia de segurança</text>` + papel("a", "cópia", "#bfe8cd") + xis("x", 200, 220) + visto("v", 200, 220), async (c, k) => { k.diz("O servidor caiu!"); await c.espera(500); k.q(".sv").classList.add("ruim2"); k.poe(".x"); await c.espera(1500); k.diz("A equipe usa a cópia de segurança…"); await k.leva(".a", [[440, 330], [340, 220], [240, 330]], 1600); k.tira(".x"); k.poe(".v"); k.diz("Voltou. Dá para <b>operar</b>."); }),
+    ac(3, `<g transform="translate(120 20) scale(2.05)">${caderno(0, 0, "contrato")}</g>` + visto("v1", 520, 170) + visto("v2", 520, 250) + visto("v", 320, 385), async (c, k) => { k.diz("Lemos o contrato, item por item."); await c.digita(k.q(".l1"), "cadastro", 70); k.poe(".v1"); await c.espera(500); await c.digita(k.q(".l2"), "boletim", 70); k.poe(".v2"); await c.espera(600); k.poe(".v"); k.diz("Entregou tudo. <b>Pode pagar.</b>"); }),
+    ac(4, `<g transform="translate(320 215)"><g class="esd"><path d="M0 -190 L150 -132 V0 C150 100 80 160 0 196 C-80 160 -150 100 -150 0 V-132 Z" fill="#0A8A94" stroke="${TI}" stroke-width="9" stroke-linejoin="round"/></g><text y="-60" style="fill:#fff;font-size:52px">LEI</text><text class="t1" y="10" style="fill:#fff;font-size:32px"></text><text class="t2" y="60" style="fill:#fff;font-size:32px"></text></g>` + visto("v", 450, 90), async (c, k) => { k.diz("Os dados dos alunos estão protegidos?"); await c.digita(k.q(".t1"), "LGPD ✓", 80); await c.espera(700); k.diz("Todo mundo consegue usar?"); await c.digita(k.q(".t2"), "acessível ✓", 80); k.poe(".v"); k.pula(".esd"); await c.espera(700); k.diz("Cumpre a lei. <b>Pode lançar.</b>"); }),
+    ac(5, chao() + maq("app novo", 320) + gente(80, 430, "#0A8A94", "p1") + gente(180, 430, "#C8102E", "p2") + gente(560, 430, "#E08A1E", "p3") + `<g class="pap a">${bug}</g>` + visto("v", 320, 190), async (c, k) => { k.diz("Poucas pessoas usam primeiro."); for (const x of [".p1", ".p2", ".p3"]) { k.pula(x); await c.espera(500); } k.diz("Uma delas achou um bug!"); await k.leva(".a", [[540, 250], [440, 150], [340, 270]], 1500); k.visor("corrigido"); k.lamp(VD); k.poe(".v"); k.diz("Corrigiu <b>antes</b> do lançamento."); })]);
+
+  /* e o usuário, aceita? */
+  const rosto = (cor, cab, ex = "") => `<svg class="pal2" viewBox="-60 -190 120 190"><path d="M-46 0 V-54 Q-46 -84 0 -84 Q46 -84 46 -54 V0 Z" fill="${cor}" stroke="${TI}" stroke-width="5"/>${cab}<circle cy="-126" r="34" fill="#e9b48a" stroke="${TI}" stroke-width="4"/>${ex || `<circle cx="-12" cy="-128" r="4.5" fill="${TI}"/><circle cx="12" cy="-128" r="4.5" fill="${TI}"/>`}<path d="M-11 -110 q11 10 22 0" fill="none" stroke="${TI}" stroke-width="4" stroke-linecap="round"/></svg>`;
+  const cabelo = (cor, d) => `<path d="${d}" fill="${cor}"/>`, LONGO = "M-46 -84 Q-54 -178 0 -178 Q54 -178 46 -84 Z", CURTO = "M-40 -128 Q-44 -178 0 -178 Q44 -178 40 -128 Z", COQUE = "M-40 -128 Q-44 -170 -16 -172 A18 18 0 1 1 16 -172 Q44 -170 40 -128 Z";
   const UA = [
-    ['👩‍🏫', 'Profa. Marta', 'professora, usa no celular', [['abre no celular', ''], ['digita 7,5 com vírgula', ''], ['o teclado do celular só mostra vírgula', ''], ['a média sai certa', '']], 'ok', '“Funciona, é rápido e dá para usar no intervalo.” <b>Aceito.</b>'],
-    ['👨‍💼', 'Seu Carlos', 'coordenador, imprime boletins', [['procura “imprimir boletim”', ''], ['não existe essa opção', 'nok'], ['tenta Ctrl+P na lista', ''], ['sai sem as médias', 'nok']], 'nok', '“Eu preciso do boletim impresso para a reunião de pais. Assim não serve.” <b>Rejeitado:</b> faltou um requisito que ninguém escreveu.'],
-    ['🧑‍🦯', 'Júlia', 'aluna, usa leitor de tela', [['leitor de tela lê “botão, botão, botão”', 'nok'], ['os campos não têm rótulo', 'nok'], ['não consegue saber qual é a nota 1', 'nok']], 'nok', '“Não consigo usar sozinha.” <b>Rejeitado</b>, e ainda fere a Lei Brasileira de Inclusão: aceitação <b>regulatória</b>.'],
-    ['👵', 'Dona Rosa', 'mãe, olha a nota do filho', [['abre o link do e-mail', ''], ['faz login com a senha enviada', ''], ['vê “Aprovado” em verde', '']], 'ok', '“Achei fácil.” <b>Aceito.</b>']
-  ];
-  const uaP = document.getElementById('uaPers');
-  UA.forEach((u, k) => { const b = document.createElement('button'); b.innerHTML = `<span class="av">${u[0]}</span><span>${u[1]}<small>${u[2]}</small></span>`;
-    b.onclick = e => { pare(e); [...uaP.children].forEach(x => x.classList.toggle('on', x === b));
-      const pal = document.getElementById('uaPalco');
-      pal.innerHTML = `<span class="tag2">✅ SUÍTE DE SISTEMA: 24 DE 24 CASOS PASSARAM</span><p class="fala">${u[0]} ${u[1]} usando o sistema…</p>` + u[3].map(([t, c], n) => `<div class="passo" style="animation-delay:${.4 + n * .55}s;${c ? 'color:var(--acento)' : ''}">${c ? '✗' : '→'} ${t}</div>`).join('') + `<div class="ver" style="animation-delay:${.6 + u[3].length * .55}s;color:${u[4] === 'ok' ? 'var(--ok)' : 'var(--acento)'}">${u[4] === 'ok' ? '👍' : '👎'} ${u[5]}</div>`;
-      setTimeout(() => b.classList.add(u[4]), (.6 + u[3].length * .55) * 1000); };
-    uaP.append(b); });
+    ["Marta", "professora, no celular", rosto("#0A8A94", cabelo("#5a3825", LONGO)), 1, "“É rápido. Uso no intervalo.”", async (c, cp) => { cp.innerHTML = SITE_M; for (const k of [1, 2, 3]) await c.preenche("#uatsim .n" + k, "7,5"); await c.clica("#uatsim .site .bt"); cp.querySelector(".med").textContent = "Média: 7,5"; const s = cp.querySelector(".sit2"); s.textContent = "Aprovado"; s.className = "sit2 ap"; }],
+    ["Carlos", "coordenador, usa papel", rosto("#4a5160", cabelo("#8a8f96", CURTO)), 0, "“Preciso do boletim impresso para a reunião!” Ninguém tinha escrito isso.", async (c, cp) => { cp.innerHTML = '<h4>Procurar</h4><input class="bu" readonly><span class="bt">Procurar</span><div class="avs"></div>'; await c.preenche("#uatsim .bu", "imprimir boletim"); await c.clica("#uatsim .site .bt"); await c.espera(500); const a = cp.querySelector(".avs"); a.className = "avs m"; a.textContent = "Nada encontrado."; }],
+    ["Júlia", "aluna cega, ouve a tela", rosto("#C8102E", cabelo("#1d1d22", LONGO), `<rect x="-28" y="-138" width="24" height="18" rx="6" fill="${TI}"/><rect x="4" y="-138" width="24" height="18" rx="6" fill="${TI}"/><path d="M-4 -130 h8" stroke="${TI}" stroke-width="4"/>`), 0, "“Botão do quê? Não consigo usar.” Fere também a lei de inclusão.", async (c, cp) => { cp.innerHTML = '<div class="escuro">🔊 A tela diz:</div>'; for (const t of ["“campo sem nome”", "“campo sem nome”", "“botão”"]) { await c.espera(700); const d = document.createElement("div"); cp.firstChild.append(d); await c.digita(d, t, 60); } }],
+    ["Rosa", "avó, vê a nota do neto", rosto("#E08A1E", cabelo("#d5d8dc", COQUE)), 1, "“Achei fácil. Ele passou!”", async (c, cp) => { cp.innerHTML = PL; await c.preenche("#uatsim .us", "rosa"); await c.preenche("#uatsim .se", "••••"); await c.clica("#uatsim .ent"); cp.innerHTML = '<h4>Boletim do Pedro</h4><div class="med pop" style="font-size:80px">8,0</div><div><span class="sit2 ap pop" style="font-size:34px">Aprovado</span></div>'; }]];
+  UA.forEach((u, k) => { const b = document.createElement("button"); b.innerHTML = `${u[2]}<span>${u[0]}<small>${u[1]}</small></span>`; b.onclick = e => { pare(e); Anima.rodar("uatsim", k); }; $id("uaPers").append(b); });
+  Anima.cena("uatsim", async (c, n) => { const bs = [...$id("uaPers").children]; if (n === undefined) { bs.forEach(b => b.className = ""); return; } bs.forEach((b, k) => b.classList.toggle("on", k === n)); const f = c.$(".vered .falaG"), s = c.$(".selo3"), u = UA[n]; f.textContent = `${u[0]} está usando…`; await u[5](c, c.$(".site .cp")); await c.espera(500); await c.digita(f, u[4], 34); await c.espera(300); s.textContent = u[3] ? "ACEITO" : "REJEITADO"; s.className = "selo3 " + (u[3] ? "v" : "x"); bs[n].classList.add(u[3] ? "ok" : "nok"); }, { repetir: false });
 
-  /* ambientes */
-  const AMB = [
-    ['💻', 'Desenvolvimento', 'a máquina do dev', 'Unitário', 'O dev roda os testes unitários a cada mudança, com dublês no lugar do banco e das APIs. Pode quebrar à vontade: só afeta ele.'],
-    ['🧪', 'Teste (QA)', 'servidor da equipe de teste', 'Integração e sistema', 'Os módulos ficam juntos, com banco de teste. Aqui roda a suíte do DEV CODE inteira. Dados inventados, nunca de alunos reais.'],
-    ['🏁', 'Homologação', 'cópia fiel da produção', 'Sistema e aceitação', 'O mais parecido possível com a produção. O cliente e os usuários fazem o teste de aceitação aqui e dão o “aceite”.'],
-    ['🌍', 'Produção', 'onde os usuários estão', 'Monitorar (e beta)', 'O sistema de verdade, com dados reais. Não é lugar de testar! Aqui só acompanhamos erros e, às vezes, liberamos um beta para poucos usuários.']
-  ];
-  const tr = document.getElementById('ambTrilho');
-  AMB.forEach((a, k) => { const d = document.createElement('div'); d.className = 'amb'; d.innerHTML = `<b>${a[0]}</b><h3>${a[1]}</h3><p>${a[2]}</p>`;
-    d.onclick = e => { pare(e); [...tr.children].forEach(x => x.classList.toggle('on', x === d));
-      document.getElementById('ambDet').innerHTML = `<h3>${a[0]} ${a[1]} · nível: ${a[3]}</h3>${a[4]}`; };
-    tr.append(d); });
+  /* alfa x beta */
+  const casinha = (x, y, s = .8) => `<g transform="translate(${x - 60 * s} ${y - 166 * s}) scale(${s})">${casa(0, false).replace(/<path d="M20 168[^>]*>/, "")}</g>`;
+  Anima.cena("alfabeta", async c => { const V = "0 0 640 310"; await Promise.all([
+    laco(".sA", chao(300) + `<path d="M40 300 V50 H600 V300" fill="#fff" stroke="${TI}" stroke-width="6"/><rect x="230" y="24" width="180" height="46" rx="8" fill="${TI}"/><text x="320" y="56" style="fill:#fff">EMPRESA</text>` + gente(120, 300, "#0A8A94", "p1") + maq("app", 300, 300) + gente(520, 300, "#C8102E", "p2") + `<g class="pap a">${bug}</g>`, async (c, k) => { k.diz("Uma colega testa aqui dentro."); k.pula(".p1"); await c.espera(1100); k.visor("bug!"); k.lamp(VM); await k.leva(".a", [[300, 130], [400, 110], [500, 130]], 1300); k.pula(".p2"); k.diz("O programador está do lado…"); await c.espera(1000); k.visor("ok"); k.lamp(VD); k.diz("…e corrige na hora."); }, V)(c),
+    laco(".sB", chao(300) + casinha(110, 300) + casinha(270, 300) + casinha(430, 300) + `<rect x="520" y="110" width="96" height="190" rx="6" fill="${TI}"/>${[0, 1, 2, 3].map(k => `<rect x="${536 + k % 2 * 36}" y="${130 + (k >> 1) * 44}" width="26" height="26" fill="#ffd34d"/>`).join("")}<text x="566" y="96">EMPRESA</text><g class="pap a">${bug}</g>` + papel("r", "nova versão", "#bfe8cd"), async (c, k) => { k.diz("Cada pessoa usa na sua casa."); await c.espera(1600); k.diz("Alguém acha um bug e avisa."); await k.leva(".a", [[270, 180], [410, 60], [560, 150]], 1700); await c.espera(500); k.diz("A empresa manda uma versão nova."); await k.leva(".r", [[540, 150], [400, 60], [270, 120]], 1700); }, V)(c)]); }, { repetir: false });
 
+  /* gherkin: a linha é digitada */
+  Anima.cena("gherkin", async (c, el) => { if (!el) return; const h = el.innerHTML; c.fins.push(() => el.innerHTML = h); await c.digita(el, undefined, 26); }, { repetir: false });
+
+  /* do gherkin ao DEV CODE */
+  const SC = SITE_M.replace(/<h4>.*?<\/h4>/, "");
+  const gk = (p, de, ate) => async c => { const site = c.$(".site .cp"), ls = [...dcGk.querySelectorAll(".dc-row")], W = "#gk2dc .site ", L = [[], [1, 2], [3], [4]][p] || []; site.innerHTML = SC; if (de > 0) site.querySelectorAll("input").forEach(i => i.value = "6"); if (de > 4) calcula(site);
+    c.$$(".gk .l").forEach(l => l.classList.toggle("luz", L.includes(+l.dataset.g))); ls.forEach((l, k) => { l.classList.toggle("passou", k < de); l.classList.remove("luz"); }); if (!L.length) return; await c.espera(400); DC.luz(dcGk, Array.from({ length: ate - de }, (_, k) => k + de));
+    const A = [() => c.espera(400), ...[1, 2, 3].map(k => () => c.preenche(W + ".n" + k, "6")), async () => { await c.clica(W + ".bt"); calcula(site); }, async () => { const e = site.querySelector(".sit2"); e.classList.add("foco"); await c.espera(900); }]; for (let k = de; k < ate; k++) { await A[k](); ls[k].classList.add("passou"); } if (p === 3) confete(30); };
+  Anima.passos("gk2dc", [gk(0, 0, 0), gk(1, 0, 4), gk(2, 4, 5), gk(3, 5, 6), gk(4, 6, 6)]);
+
+  /* tabela com os desenhos */
+  document.querySelectorAll("#tabela tbody tr").forEach((r, k) => r.cells[0].insertAdjacentHTML("afterbegin", NIV[k]));
+
+  /* ambientes: o pacote viaja */
+  const mon = t => `<rect x="-90" y="-160" width="180" height="118" rx="10" fill="${TI}"/><rect x="-78" y="-148" width="156" height="94" rx="4" fill="#24303a"/>${t}<path d="M0 -42 V-14 M-46 -8 H46" stroke="${TI}" stroke-width="14" stroke-linecap="round"/>`;
+  const AMB = [["Desenvolvimento", "computador do dev", "Teste unitário", "O dev testa cada peça. Aqui pode quebrar à vontade.", mon('<path d="M-56 -124 h50 M-40 -104 h70 M-40 -84 h40" stroke="#3ddc84" stroke-width="8" stroke-linecap="round"/>')],
+    ["Teste", "servidor da equipe", "Integração e sistema", "As peças ficam juntas. O DEV CODE roda aqui, com alunos inventados.", REAL.teste],
+    ["Homologação", "cópia do sistema real", "Sistema e aceitação", "É quase igual ao real. O cliente usa aqui e diz “eu aceito”.", mon('<path d="M-30 -102 l20 22 l42 -46" fill="none" stroke="#3ddc84" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>')],
+    ["Produção", "onde todos usam", "Só acompanhar", "É o sistema de verdade, com dados reais. Não é lugar de testar!", `<g transform="translate(-60 -170)">${casa(0, false).replace(/<path d="M20 168[^>]*>/, "")}</g>`]];
+  document.querySelector(".pct").innerHTML = `<svg class="pal2" viewBox="0 0 84 84"><rect x="6" y="14" width="72" height="62" rx="6" fill="#E0A86A" stroke="${TI}" stroke-width="5"/><path d="M42 14 V44 M6 34 H78" stroke="${TI}" stroke-width="5"/></svg>`;
+  const tr = $id("ambTrilho"), IX = () => 96 + 338.5 / 2 - 42;
+  AMB.forEach((a, k) => { const d = document.createElement("div"); d.className = "amb"; d.innerHTML = `<svg class="pal2" viewBox="-100 -180 200 184">${a[4]}</svg><h3>${a[0]}</h3><p>${a[1]}</p>`; d.onclick = e => { pare(e); Anima.rodar("ambientes", k); }; tr.append(d); });
+  Anima.cena("ambientes", async (c, n) => { const p = c.$(".pct"), det = $id("ambDet"); [...tr.children].forEach((x, k) => x.classList.toggle("on", k === n)); if (n === undefined) { p.style.left = IX() + "px"; return; } p.style.left = IX() + n * 356.5 + "px"; det.innerHTML = `<h3>${AMB[n][0]} → ${AMB[n][2]}</h3><span></span>`; await c.espera(700); await c.digita(det.lastChild, AMB[n][3], 26); }, { repetir: false });
+
+  /* relógio e desfile */
+  (() => { $id("pratica").insertAdjacentHTML("beforeend", '<div class="relogio">⏱️ <b id="rlV">90:00</b><button class="btnx verm" id="rlB">▶ Começar</button></div>'); let fim = 0, tm; const b = $id("rlB"), v = $id("rlV"); b.onclick = () => { if (tm) { clearInterval(tm); tm = 0; b.textContent = "▶ Começar"; v.textContent = "90:00"; return; } fim = Date.now() + 90 * 6e4; b.textContent = "■ Zerar"; const f = () => { const s = Math.max(0, Math.round((fim - Date.now()) / 1000)); v.textContent = String(s / 60 | 0).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); if (!s) { clearInterval(tm); confete(90); } }; f(); tm = setInterval(f, 500); }; })();
+  document.querySelector("#fim .desfile").innerHTML = `<svg class="pal2" viewBox="0 0 840 200">${["#0A8A94", "#C8102E", "#E08A1E", "#4a5160", "#0A8A94", "#C8102E", "#E08A1E"].map((x, k) => `<g class="an">${gente(60 + k * 118, 196, x)}</g>`).join("")}</svg>`;
+  })();
   Deck.on("fim", { entra() { setTimeout(() => confete(80), 1800); } });
 </script>
 </body>
